@@ -201,4 +201,11 @@ export const routes: Routes = [
       import('./upgradation/upgradation.component')
         .then(c => c.UpgradationComponent)
   },
+  {
+    path: 'typescript',
+    title: title,
+    loadComponent: () =>
+      import('./typescript/typescript.component')
+        .then(c => c.TypescriptComponent)
+  },
 ];

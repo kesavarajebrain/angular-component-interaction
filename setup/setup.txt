@@ -142,3 +142,82 @@ Angular: 20.3.18
 ==========================
 
 NOW ANGULAR UPGRADED TO 17 TO 20
+
+TypeScript learning sequence
+
+1. Introduction and TypeScript fundamentals
+  ✅ Why TypeScript, 
+  ✅ JavaScript vs TypeScript, 
+  ✅ superset, compilation and type checking.
+
+2. Setup and compiler configuration
+⏳ TypeScript installation, 
+   .ts files, 
+   tsc,
+   tsconfig.json and strict mode.
+
+3. Everyday types
+ ⏳ Primitive types, 
+   arrays, 
+   objects, 
+   type annotations, 
+   inference, 
+   any, 
+   unknown, 
+   void, 
+   never, 
+   null and undefined.
+
+4. Object modelling
+  ⏳type, 
+   interface, 
+   optional properties,
+   readonly properties, 
+   unions and intersections.
+
+5. Functions
+   Parameter types, 
+   return types, 
+   optional/default parameters, 
+   callbacks and function types.
+
+6. Type narrowing and type guards
+   typeof, 
+   instanceof, 
+   in, 
+   custom type guards and discriminated unions.
+
+7. Classes and object-oriented TypeScript
+   Constructors, 
+   access modifiers, 
+   inheritance, 
+   implements and abstract classes.
+
+8. Generics
+   Generic functions,
+   interfaces, 
+   constraints and reusable generic components.
+
+9. Utility and advanced types
+   Partial, 
+   Pick, 
+   Omit, 
+   Record, 
+   keyof, 
+   typeof, 
+   mapped types and selected conditional types.
+
+10. Modules and asynchronous programming
+    Imports, 
+    exports, 
+    Promises,
+    async/await and typed asynchronous functions.
+
+11. Production-level TypeScript
+    Type-safe API responses, 
+    runtime validation, 
+    error handling and reusable service patterns.
+
+12. Practical application
+    Build a small application combining the concepts above, with Angular and Node.js examples.
+

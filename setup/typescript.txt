@@ -1,0 +1,718 @@
+# TYPESCRIPT STRENGTHENING ROADMAP — STREAMLINED MASTER TRACKER
+
+**Main Goal:** Become confident building large, scalable, maintainable and type-safe applications using TypeScript.
+
+# PHASE 1 — FUNDAMENTALS AND DEVELOPMENT ENVIRONMENT
+
+## 1. Introduction and TypeScript Fundamentals
+- ✅ Why TypeScript exists.
+- ✅ Problems TypeScript solves.
+- ✅ What is TypeScript?
+- ✅ JavaScript vs TypeScript.
+- ✅ Meaning of Superset of JavaScript.
+- ✅ Static type checking.
+- ✅ Dynamic typing vs static type checking.
+- ✅ TypeScript compilation and JavaScript output.
+- ✅ Compile-time vs runtime.
+- ✅ How TypeScript removes type annotations during compilation.
+- ✅ Limitations of TypeScript's compile-time type checking.
+- ✅ VS Code diagnostics vs actual compiler checking.
+- ✅ Why TypeScript errors do not automatically prevent JavaScript execution.
+- ✅ Benefits of TypeScript in large applications.
+
+## 2. TypeScript Setup and Compiler Configuration
+
+**Status: ⏳ PENDING**
+
+### 2.1 Installation and Project Setup
+
+- ⏳ Node.js and npm basics for TypeScript development.
+- ⏳ Installing TypeScript using npm.
+- ⏳ Global vs local TypeScript installation (basic understanding).
+- ⏳ Creating a TypeScript project.
+- ⏳ Understanding `.ts` and `.js` files.
+- ⏳ Understanding `package.json` and development dependencies.
+
+### 2.2 TypeScript Compiler (`tsc`)
+
+- ⏳ What is the TypeScript compiler?
+- ⏳ Using the `tsc` command.
+- ⏳ Compiling TypeScript into JavaScript.
+- ⏳ Understanding the generated JavaScript.
+- ⏳ Compiling individual files and projects.
+- ⏳ Watch mode (`tsc --watch`).
+- ⏳ Understanding compiler errors.
+- ⏳ Type checking without generating output (`tsc --noEmit`) — basic usage.
+- ⏳ Understanding why compiler errors and JavaScript output are separate concerns.
+
+### 2.3 TypeScript Configuration (`tsconfig.json`)
+
+- ⏳ What is `tsconfig.json`?
+- ⏳ Creating configuration using `tsc --init`.
+- ⏳ Understanding `compilerOptions`.
+- ⏳ `target` — understand its purpose.
+- ⏳ `module` — understand its purpose.
+- ⏳ `moduleResolution` — basic practical understanding.
+- ⏳ `rootDir` and `outDir` — understand source and output folders.
+- ⏳ `include` and `exclude` — basic usage.
+
+### 2.4 Strict Type Checking
+
+- ⏳ What is strict mode?
+- ⏳ `strict: true`.
+- ⏳ `noImplicitAny`.
+- ⏳ `strictNullChecks`.
+- ⏳ Understanding how strict mode improves type safety.
+- ⏳ Understanding strict property initialization when working with classes.
+- ⏳ Recognizing common strict-mode errors and fixing them.
+
+**Configuration learning boundary:** We will use a proper strict configuration. We will understand commonly encountered options but will not study every compiler flag or configuration internals.
+
+---
+
+# PHASE 2 — EVERYDAY TYPESCRIPT
+
+## 3. Everyday Types
+
+**Status: ⏳ PENDING**
+
+### 3.1 Type Annotations and Type Inference
+
+- ⏳ What are type annotations?
+- ⏳ Explicitly declaring variable types.
+- ⏳ Type inference.
+- ⏳ How TypeScript automatically determines types.
+- ⏳ Inference with variables, arrays and objects.
+- ⏳ Function return type inference.
+- ⏳ Contextual type inference.
+- ⏳ Type widening.
+- ⏳ Literal types vs general types.
+- ⏳ When to use type inference vs explicit annotations.
+
+### 3.2 Essential Primitive Types
+
+- ⏳ `string`.
+- ⏳ `number`.
+- ⏳ `boolean`.
+- ⏳ `null`.
+- ⏳ `undefined`.
+- ⏳ Understanding primitive types and type annotations.
+
+### 3.3 Arrays and Tuples
+
+- ⏳ Number arrays (`number[]`).
+- ⏳ String arrays (`string[]`).
+- ⏳ Generic array notation (`Array<T>`).
+- ⏳ Arrays containing objects.
+- ⏳ Arrays with union types.
+- ⏳ Readonly arrays — practical usage.
+- ⏳ What are tuples?
+- ⏳ Tuple declarations and practical examples.
+- ⏳ Arrays vs tuples.
+
+### 3.4 Object Types
+
+- ⏳ Defining object types.
+- ⏳ Typing object properties.
+- ⏳ Nested object types.
+- ⏳ Objects containing arrays.
+- ⏳ Optional properties.
+- ⏳ Readonly properties.
+- ⏳ Basic index signatures.
+- ⏳ Structural typing — introduction.
+
+### 3.5 Essential Special Types
+
+- ⏳ `any`.
+- ⏳ Why unnecessary `any` should be avoided.
+- ⏳ `unknown`.
+- ⏳ `any` vs `unknown`.
+- ⏳ `void`.
+- ⏳ `never`.
+- ⏳ Understanding `null` and `undefined`.
+- ⏳ How strict null checking affects these types.
+
+### 3.6 Type Assertions and Literal Features
+
+- ⏳ Type assertions (`as`).
+- ⏳ Type assertion vs type conversion.
+- ⏳ Why type assertions do not validate runtime data.
+- ⏳ Non-null assertion operator (`!`) — recognize and use cautiously.
+- ⏳ `as const` — practical usage.
+- ⏳ Understanding literal types.
+
+**Excluded from detailed study:** `symbol`, `bigint` and obscure object-type distinctions.
+
+---
+
+# PHASE 3 — OBJECT MODELLING AND FUNCTIONS
+
+## 4. Type Aliases, Interfaces and Object Modelling
+
+**Status: ⏳ PENDING**
+
+### 4.1 Type Aliases
+
+- ⏳ What is a type alias?
+- ⏳ Creating types using `type`.
+- ⏳ Type aliases for objects.
+- ⏳ Type aliases for arrays and functions.
+- ⏳ Type aliases for union types.
+
+### 4.2 Interfaces
+
+- ⏳ What is an interface?
+- ⏳ Creating interfaces.
+- ⏳ Interface properties.
+- ⏳ Optional properties (`?`).
+- ⏳ Readonly properties.
+- ⏳ Extending interfaces (`extends`).
+- ⏳ Implementing interfaces.
+
+### 4.3 Type vs Interface
+
+- ⏳ Differences between `type` and `interface`.
+- ⏳ When to use `type`.
+- ⏳ When to use `interface`.
+- ⏳ Extending and combining types.
+- ⏳ Practical decision-making in Angular and Node.js.
+
+### 4.4 Union and Intersection Types
+
+- ⏳ What are union types?
+- ⏳ Union operator (`|`).
+- ⏳ Practical union type examples.
+- ⏳ What are intersection types?
+- ⏳ Intersection operator (`&`).
+- ⏳ Combining multiple object types.
+- ⏳ Union vs intersection.
+
+### 4.5 Other Important Object Modelling Features
+
+- ⏳ Structural typing and type compatibility.
+- ⏳ Optional and readonly properties in practice.
+- ⏳ Index signatures for dynamic object properties.
+- ⏳ Excess property checking — practical understanding.
+- ⏳ Literal types.
+- ⏳ Enums — basic practical understanding.
+- ⏳ Enums vs union literal types.
+
+**Excluded from deep study:** Declaration merging and unusual advanced object-type behaviours.
+
+## 5. Functions and Function Typing
+
+**Status: ⏳ PENDING**
+
+### 5.1 Function Fundamentals
+
+- ⏳ Function parameter types.
+- ⏳ Function return types.
+- ⏳ Function return type inference.
+- ⏳ Functions returning objects and arrays.
+- ⏳ Functions with no return value.
+- ⏳ Understanding `void` in functions.
+
+### 5.2 Function Parameters
+
+- ⏳ Required parameters.
+- ⏳ Optional parameters (`?`).
+- ⏳ Default parameters.
+- ⏳ Rest parameters (`...`).
+
+### 5.3 Function Types
+
+- ⏳ Function type expressions.
+- ⏳ Function signatures.
+- ⏳ Callback function types.
+- ⏳ Higher-order functions with TypeScript.
+- ⏳ Contextual typing in callbacks.
+- ⏳ Typing array method callbacks.
+- ⏳ Typing event handlers.
+
+### 5.4 Additional Important Function Features
+
+- ⏳ Function overloads — practical understanding.
+- ⏳ Overload signatures vs implementation.
+- ⏳ Function compatibility — basic understanding.
+
+---
+
+# PHASE 4 — TYPE NARROWING AND PROJECT ORGANIZATION
+
+## 6. Type Narrowing and Type Guards
+
+**Status: ⏳ PENDING**
+
+### 6.1 Type Narrowing Fundamentals
+
+- ⏳ What is type narrowing?
+- ⏳ Why type narrowing is required.
+- ⏳ Union types and narrowing.
+- ⏳ Control flow analysis.
+- ⏳ How TypeScript understands possible types.
+
+### 6.2 Built-in Type Guards
+
+- ⏳ `typeof`.
+- ⏳ Truthiness checks.
+- ⏳ Equality narrowing.
+- ⏳ `instanceof`.
+- ⏳ `in` operator.
+- ⏳ `Array.isArray()`.
+- ⏳ Null and undefined checks.
+- ⏳ Property existence checks.
+
+### 6.3 Custom Type Guards
+
+- ⏳ What are custom type guards?
+- ⏳ Type predicates (`is`).
+- ⏳ Creating custom type guard functions.
+- ⏳ Using custom guards with objects and unions.
+- ⏳ Assertion functions — basic understanding.
+
+### 6.4 Discriminated Unions and Exhaustiveness
+
+- ⏳ Discriminated unions.
+- ⏳ Discriminant properties.
+- ⏳ Narrowing using discriminated unions.
+- ⏳ Exhaustiveness checking.
+- ⏳ Using `never` for exhaustiveness.
+- ⏳ Practical success/failure response modelling.
+
+## 7. Modules and TypeScript Project Organization
+
+**Status: ⏳ PENDING**
+
+### 7.1 JavaScript Module Fundamentals
+
+- ⏳ Why modules are needed.
+- ⏳ Understanding ES Modules.
+- ⏳ Named exports and imports.
+- ⏳ Default exports and imports.
+- ⏳ Re-exporting modules.
+- ⏳ Relative imports and exports.
+
+### 7.2 TypeScript Type Imports and Exports
+
+- ⏳ Exporting interfaces and types.
+- ⏳ Importing interfaces and types.
+- ⏳ `import type`.
+- ⏳ `export type`.
+- ⏳ Type-only imports vs regular imports.
+- ⏳ Organizing shared application types.
+
+### 7.3 Module Systems
+
+- ⏳ ES Modules vs CommonJS.
+- ⏳ `import` vs `require`.
+- ⏳ Understanding module resolution at a practical level.
+- ⏳ Understanding Node.js module configuration.
+- ⏳ Basic project path organization.
+
+### 7.4 External Type Definitions
+
+- ⏳ What are `.d.ts` declaration files? — basic understanding.
+- ⏳ Understanding `@types` packages.
+- ⏳ Using third-party library types.
+- ⏳ Recognizing missing type-definition errors.
+
+**Excluded from detailed study:** Namespaces, module augmentation, declaration merging and authoring complex custom declaration files.
+
+---
+
+# PHASE 5 — OBJECT-ORIENTED TYPESCRIPT AND GENERICS
+
+## 8. Classes and Object-Oriented TypeScript
+
+**Status: ⏳ PENDING**
+
+### 8.1 Class Fundamentals
+
+- ⏳ Creating classes.
+- ⏳ Class properties and methods.
+- ⏳ Property type annotations.
+- ⏳ Constructors.
+- ⏳ Constructor parameters.
+- ⏳ Parameter properties.
+
+### 8.2 Access Modifiers and Properties
+
+- ⏳ `public`.
+- ⏳ `private`.
+- ⏳ `protected`.
+- ⏳ `readonly`.
+- ⏳ Static properties and methods.
+- ⏳ Getters and setters.
+- ⏳ Property initialization.
+- ⏳ TypeScript `private` vs JavaScript `#private` — basic understanding.
+
+### 8.3 Inheritance and Abstraction
+
+- ⏳ Class inheritance (`extends`).
+- ⏳ Parent and child classes.
+- ⏳ `super()`.
+- ⏳ Method overriding.
+- ⏳ `override` keyword.
+- ⏳ Abstract classes.
+- ⏳ Abstract methods.
+
+### 8.4 Classes and Interfaces
+
+- ⏳ Implementing interfaces (`implements`).
+- ⏳ Class implementing multiple interfaces.
+- ⏳ Interface vs abstract class.
+- ⏳ Classes as types.
+- ⏳ Constructor typing — basic understanding.
+
+### 8.5 Practical Design
+
+- ⏳ Composition vs inheritance.
+- ⏳ Reusable class design.
+- ⏳ Service and model class patterns.
+- ⏳ Practical class design in Angular and Node.js.
+
+## 9. Generics
+
+**Status: ⏳ PENDING**
+
+### 9.1 Generic Fundamentals
+
+- ⏳ What are generics?
+- ⏳ Why generics are needed.
+- ⏳ Problems solved by generics.
+- ⏳ Generic type parameters (`<T>`).
+- ⏳ Understanding reusable type-safe code.
+- ⏳ Generic inference.
+
+### 9.2 Generic Functions
+
+- ⏳ Creating generic functions.
+- ⏳ Generic parameters.
+- ⏳ Multiple generic parameters.
+- ⏳ Generic return types.
+- ⏳ Practical generic utility functions.
+
+### 9.3 Generic Interfaces and Types
+
+- ⏳ Generic interfaces.
+- ⏳ Generic type aliases.
+- ⏳ Generic object structures.
+- ⏳ Default generic parameters.
+- ⏳ Multiple type parameters.
+
+### 9.4 Generic Classes
+
+- ⏳ Generic classes.
+- ⏳ Generic properties and methods.
+- ⏳ Reusable generic class patterns.
+
+### 9.5 Generic Constraints
+
+- ⏳ Generic constraints (`extends`).
+- ⏳ Using `keyof` with generics.
+- ⏳ Constraining generic properties.
+- ⏳ Default generic types.
+- ⏳ Generic type inference.
+- ⏳ Generic API response models.
+- ⏳ Reusable generic services and utilities.
+
+---
+
+# PHASE 6 — TYPE MANIPULATION AND USEFUL ADVANCED TYPES
+
+## 10. Utility Types and Type Manipulation
+
+**Status: ⏳ PENDING**
+
+### 10.1 Essential Type Operators
+
+- ⏳ `keyof`.
+- ⏳ `typeof` in type positions.
+- ⏳ JavaScript `typeof` vs TypeScript type-position `typeof`.
+- ⏳ Indexed access types (`T[K]`).
+- ⏳ Accessing object property types.
+- ⏳ `as const`.
+- ⏳ `satisfies` operator.
+- ⏳ Type annotation vs assertion vs `satisfies`.
+
+### 10.2 Commonly Used Utility Types
+
+- ⏳ `Partial<T>`.
+- ⏳ `Required<T>`.
+- ⏳ `Readonly<T>`.
+- ⏳ `Pick<T, K>`.
+- ⏳ `Omit<T, K>`.
+- ⏳ `Record<K, T>`.
+- ⏳ `Exclude<T, U>`.
+- ⏳ `Extract<T, U>`.
+- ⏳ `NonNullable<T>`.
+- ⏳ `ReturnType<T>`.
+- ⏳ `Parameters<T>`.
+- ⏳ `Awaited<T>`.
+- ⏳ Combining utility types in practical applications.
+
+### 10.3 Mapped Types
+
+- ⏳ What are mapped types?
+- ⏳ Creating mapped types.
+- ⏳ Mapping over object properties.
+- ⏳ Using `keyof` with mapped types.
+- ⏳ Adding optional and readonly modifiers.
+- ⏳ Creating simple custom utility types.
+
+### 10.4 Conditional and Additional Types
+
+- ⏳ Conditional types.
+- ⏳ Conditional type syntax (`T extends U ? X : Y`).
+- ⏳ Practical conditional type examples.
+- ⏳ `infer` keyword — understand common use cases.
+- ⏳ Template literal types — basic practical awareness.
+
+**Learning boundary:** No deep dives into recursive conditional types, complex type puzzles or advanced type-system internals. We will focus on understanding and using common patterns.
+
+---
+
+# PHASE 7 — ASYNCHRONOUS TYPESCRIPT AND SAFE API DEVELOPMENT
+
+## 11. Async Programming, API Types and Runtime Validation
+
+**Status: ⏳ PENDING**
+
+### 11.1 Promise Fundamentals
+
+- ⏳ Understanding Promises in TypeScript.
+- ⏳ Promise typing (`Promise<T>`).
+- ⏳ Promise return types.
+- ⏳ Promise resolution values.
+- ⏳ Promise chaining (`then`, `catch`, `finally`).
+
+### 11.2 Async/Await
+
+- ⏳ Async functions.
+- ⏳ Await operator.
+- ⏳ Typing asynchronous return values.
+- ⏳ Returning promises from async functions.
+- ⏳ Async function type inference.
+- ⏳ Error handling with async/await.
+
+### 11.3 Common Promise Operations
+
+- ⏳ `Promise.all()`.
+- ⏳ `Promise.allSettled()`.
+- ⏳ Understanding returned types.
+- ⏳ Practical concurrent asynchronous operations.
+
+### 11.4 API Request and Response Modelling
+
+- ⏳ Defining API request types.
+- ⏳ Defining API response types.
+- ⏳ Understanding DTOs (Data Transfer Objects).
+- ⏳ Modelling nested API responses.
+- ⏳ Handling optional and nullable API properties.
+- ⏳ Generic API response wrappers.
+- ⏳ Success and failure response modelling.
+- ⏳ Typed API service functions.
+- ⏳ Handling different HTTP response structures.
+
+### 11.5 Safe External Data Handling
+
+- ⏳ Trusted vs untrusted data.
+- ⏳ Why external API responses cannot automatically be trusted.
+- ⏳ Handling external data using `unknown`.
+- ⏳ Safe JSON parsing.
+- ⏳ Type assertions vs runtime validation.
+- ⏳ Schema-based validation concepts.
+- ⏳ Practical runtime validation using Zod.
+- ⏳ Validating API responses before using them.
+- ⏳ Handling missing, malformed and unexpected data.
+
+### 11.6 Error Handling
+
+- ⏳ `try/catch/finally`.
+- ⏳ Catch variables as `unknown`.
+- ⏳ Safe error type narrowing.
+- ⏳ Creating custom error classes.
+- ⏳ Error response modelling.
+- ⏳ Discriminated unions for success/failure.
+- ⏳ Typed asynchronous error handling.
+- ⏳ Practical API error-handling patterns.
+
+---
+
+# PHASE 8 — PROFESSIONAL APPLICATION DEVELOPMENT
+
+## 12. Production TypeScript, Angular, Node.js and AI Integration
+
+**Status: ⏳ PENDING**
+
+### 12.1 Production TypeScript Best Practices
+
+- ⏳ Avoiding unnecessary `any`.
+- ⏳ Using `unknown` for external data.
+- ⏳ Avoiding unsafe type assertions.
+- ⏳ Avoiding unnecessary non-null assertions.
+- ⏳ Choosing appropriate types.
+- ⏳ Effective type inference.
+- ⏳ Maintaining strict type checking.
+- ⏳ Designing predictable function contracts.
+- ⏳ Handling null and undefined safely.
+
+### 12.2 Maintainable Application Structure
+
+- ⏳ Reusable type definitions.
+- ⏳ Separation of concerns.
+- ⏳ Shared types and models.
+- ⏳ DTO vs domain model.
+- ⏳ Service and repository patterns.
+- ⏳ Generic reusable API clients.
+- ⏳ Practical project organization.
+- ⏳ Avoiding duplicated type definitions.
+
+### 12.3 Environment and Build Safety
+
+- ⏳ Understanding environment variables.
+- ⏳ Type-safe environment configuration.
+- ⏳ Handling missing environment variables.
+- ⏳ Runtime configuration validation.
+- ⏳ Running type checks during builds.
+- ⏳ Preventing type errors from reaching production.
+
+### 12.4 Angular TypeScript Integration
+
+- ⏳ Strongly typed components.
+- ⏳ Component inputs and outputs.
+- ⏳ Input and output signals.
+- ⏳ Typed Angular services.
+- ⏳ Type-safe dependency injection.
+- ⏳ `HttpClient` generic response types.
+- ⏳ Typed Reactive Forms.
+- ⏳ Typed FormGroup and FormControl.
+- ⏳ Angular Signals and type inference.
+- ⏳ Typed `Observable<T>` and RxJS operations.
+- ⏳ Typed HTTP interceptors.
+- ⏳ Safe API response handling.
+- ⏳ Reusable generic Angular services.
+- ⏳ Understanding the difference between HTTP type annotations and runtime validation.
+
+### 12.5 Node.js TypeScript Integration
+
+- ⏳ Setting up TypeScript in Node.js.
+- ⏳ Node.js type definitions.
+- ⏳ ES Modules and CommonJS in Node.js.
+- ⏳ TypeScript configuration for backend projects.
+- ⏳ Typed API request and response models.
+- ⏳ Typed controllers and services.
+- ⏳ Generic repositories and reusable services.
+- ⏳ Database model type handling.
+- ⏳ Type-safe environment configuration.
+- ⏳ Runtime input validation.
+- ⏳ Centralized error handling.
+- ⏳ Maintainable backend architecture.
+
+### 12.6 TypeScript for AI Engineering
+
+- ⏳ Strongly typed AI request models.
+- ⏳ Strongly typed AI response models.
+- ⏳ LLM response handling.
+- ⏳ Structured AI output validation.
+- ⏳ Runtime validation of AI-generated data.
+- ⏳ Safe handling of unexpected AI responses.
+- ⏳ Type-safe AI service functions.
+- ⏳ Generic reusable API clients.
+- ⏳ External AI API integration.
+- ⏳ Error and retry response modelling.
+- ⏳ Safe external data processing.
+
+---
+
+# PHASE 9 — FINAL PRACTICAL PROJECT
+
+## 13. Final Project: AI-Powered Knowledge Management Application
+
+**Status: ⏳ PENDING**
+
+**Project Goal:** Build a small, maintainable full-stack application demonstrating the TypeScript skills learned throughout the roadmap.
+
+### 13.1 Angular Frontend
+
+- ⏳ Typed components and interfaces.
+- ⏳ Typed forms.
+- ⏳ Signals and RxJS.
+- ⏳ Reusable frontend services.
+- ⏳ Typed API integration.
+- ⏳ Safe API response handling.
+
+### 13.2 Node.js Backend
+
+- ⏳ TypeScript backend setup.
+- ⏳ Typed controllers and services.
+- ⏳ Request and response models.
+- ⏳ DTO and domain modelling.
+- ⏳ Generic reusable functions.
+- ⏳ Runtime validation.
+- ⏳ Centralized error handling.
+
+### 13.3 AI Integration
+
+- ⏳ AI request and response contracts.
+- ⏳ LLM API integration.
+- ⏳ Structured output validation.
+- ⏳ Generic AI service functions.
+- ⏳ Error and retry handling.
+- ⏳ Safe processing of AI-generated data.
+
+### 13.4 Final Assessment
+
+- ⏳ Build the application independently.
+- ⏳ Apply strict TypeScript configuration.
+- ⏳ Demonstrate effective type and interface usage.
+- ⏳ Demonstrate unions and intersections.
+- ⏳ Demonstrate type narrowing and type guards.
+- ⏳ Demonstrate classes where appropriate.
+- ⏳ Demonstrate reusable generic functions.
+- ⏳ Demonstrate built-in utility types.
+- ⏳ Demonstrate asynchronous TypeScript.
+- ⏳ Demonstrate safe API handling.
+- ⏳ Demonstrate runtime validation.
+- ⏳ Demonstrate proper error handling.
+- ⏳ Demonstrate maintainable project organization.
+- ⏳ Complete final code review and improvement exercises.
+- ⏳ Explain the application's type architecture independently.
+
+---
+
+# LEARNING RULES AND COMPLETION CRITERIA
+
+## Completion Standard
+
+A topic will be marked ✅ Completed only when:
+
+1. We understand what the concept means.
+2. We understand why it exists.
+3. We understand when and where it is used.
+4. We can write the syntax independently.
+5. We can distinguish it from related concepts.
+6. We can solve practical exercises.
+7. We can apply it to real-world Angular or Node.js scenarios when relevant.
+8. We can explain it in our own words.
+
+## Learning Priorities
+
+- Essential concepts: Deep explanation, practical coding and assessment.
+- Important concepts: Proper explanation, realistic scenarios and exercises.
+- Basic concepts: Understand purpose and normal usage without unnecessary deep dives.
+- Rare concepts: Skip unless a genuine project requirement makes them relevant.
+
+## Final Pass Condition
+
+Become independently capable of designing, developing, debugging and maintaining TypeScript applications with:
+
+- Strong type safety.
+- Reusable generic functions.
+- Proper type and interface modelling.
+- Maintainable architecture.
+- Safe API communication.
+- Runtime validation.
+- Proper asynchronous and error handling.
+- Confident Angular and Node.js integration.
+- A strong foundation for AI application development.

@@ -1,0 +1,1020 @@
+<div class="container mt-3">
+    <p routerLink="/">
+        <a class="pe-auto text-secondary text-decoration-none"><-Back </a>
+    </p>
+    <h4>TypeScript</h4>
+<div class="container-fluid px-0">
+    <h3 class="mb-2">Why TypeScript?</h3>
+
+    <h5 class="mt-3">1. Understanding JavaScript's Dynamic Typing</h5>
+
+    <p>
+        JavaScript is a dynamically typed language. This means we don't need
+        to explicitly declare a variable's type. Its type is determined at runtime.
+    </p>
+
+    <div class="row g-2">
+        <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+                <strong>JavaScript Example</strong>
+                <pre class="bg-light border rounded p-2 mt-2 mb-0"><code>let age = 30;
+
+age = "thirty"; // Allowed
+age = true;     // Allowed</code></pre>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+                <strong>What happens?</strong>
+                <ul class="mb-0 mt-2">
+                    <li>Initially, age contains a number.</li>
+                    <li>Then we assign a string.</li>
+                    <li>Finally, we assign a Boolean.</li>
+                    <li>JavaScript allows all these assignments.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <p class="mt-2">
+        This flexibility is useful, but it can also create problems in large applications.
+    </p>
+
+    <h5 class="mt-3">2. A Real-world Problem in JavaScript</h5>
+
+    <p>
+        Imagine we are building an employee application that calculates employee salaries.
+    </p>
+
+    <div class="code-block">
+        <pre class="bg-light border rounded p-2 mb-2"><code>function calculateTotal(price, quantity) &lbrace;
+    return price * quantity;
+&rbrace;
+
+console.log(calculateTotal(100, 5));
+// 500
+
+console.log(calculateTotal("hello", 5));
+// NaN</code></pre>
+    </div>
+
+    <div class="alert alert-warning py-2 px-3 mb-2">
+        <strong>Problem:</strong> The function expects price and quantity,
+        but JavaScript doesn't automatically enforce those expectations.
+        An unexpected value can produce an incorrect result.
+    </div>
+
+    <strong>As applications grow, common problems include:</strong>
+
+    <div class="row g-2 mt-1">
+        <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+                <strong>Unexpected Values</strong>
+                <p class="mb-0 small">A function receives an unexpected data type.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+                <strong>Missing Properties</strong>
+                <p class="mb-0 small">An object is missing a required property.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+                <strong>Unexpected Return Types</strong>
+                <p class="mb-0 small">A function returns a different type than expected.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+                <strong>API Response Issues</strong>
+                <p class="mb-0 small">Backend data doesn't contain the structure expected by the application.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-primary py-2 px-3 mt-2 mb-2">
+        <strong>Real-world connection:</strong>
+        Imagine maintaining an Angular application with 100+ components,
+        multiple services, API integrations and several developers.
+        Finding these mistakes can become expensive.
+        This is one of the main problems TypeScript helps solve.
+    </div>
+
+    <h5 class="mt-3">3. What is TypeScript?</h5>
+
+    <p>
+        TypeScript is a programming language built on top of JavaScript.
+        It adds a <strong>static type system</strong> to JavaScript.
+    </p>
+
+    <div class="code-block">
+        <pre class="bg-light border rounded p-2 mb-2"><code>let age: number = 30;
+
+age = 35;       // Valid
+
+age = "thirty"; // TypeScript error</code></pre>
+    </div>
+
+    <strong>Understanding the syntax:</strong>
+
+    <div class="table-responsive mt-2">
+        <table class="table table-sm table-bordered align-middle mb-2">
+            <thead class="table-light">
+                <tr>
+                    <th>Code</th>
+                    <th>Meaning</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>let</code></td>
+                    <td>Declares a variable.</td>
+                </tr>
+                <tr>
+                    <td><code>age</code></td>
+                    <td>Variable name.</td>
+                </tr>
+                <tr>
+                    <td><code>: number</code></td>
+                    <td>Specifies the expected type.</td>
+                </tr>
+                <tr>
+                    <td><code>= 30</code></td>
+                    <td>Initial value.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h5 class="mt-3">4. Can We Change the Value Later?</h5>
+
+    <p>
+        Yes! TypeScript allows reassignment as long as the new value matches
+        the declared type.
+    </p>
+
+    <div class="row g-2">
+        <div class="col-md-6">
+            <div class="border border-success rounded p-2 h-100">
+                <span class="badge bg-success mb-2">Valid</span>
+                <pre class="bg-light rounded p-2 mb-0"><code>let age: number = 30;
+
+age = 35;
+age = 40;</code></pre>
+                <small>All values are numbers.</small>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="border border-danger rounded p-2 h-100">
+                <span class="badge bg-danger mb-2">Type Error</span>
+                <pre class="bg-light rounded p-2 mb-0"><code>let age: number = 30;
+
+age = "thirty";
+age = true;</code></pre>
+                <small>String and Boolean are not assignable to number.</small>
+            </div>
+        </div>
+    </div>
+
+    <p class="mt-2 mb-1">
+        What if we intentionally want to allow both number and string?
+        We can use a <strong>Union Type</strong>:
+    </p>
+
+    <pre class="bg-light border rounded p-2 mb-2"><code>let age: number | string = 30;
+
+age = 35;       // Valid
+age = "thirty"; // Also valid</code></pre>
+
+    <h5 class="mt-3">5. Type Errors vs Syntax Errors</h5>
+
+    <p>
+        Consider this code:
+    </p>
+
+    <pre class="bg-light border rounded p-2 mb-2"><code>let age: number = 30;
+
+age = "thirty";</code></pre>
+
+    <ul>
+        <li>The code follows valid TypeScript syntax.</li>
+        <li>But the assigned value violates the declared type.</li>
+        <li>Therefore, TypeScript reports a type error.</li>
+    </ul>
+
+    <div class="alert alert-info py-2 px-3 mb-2">
+        <strong>Important:</strong> You can still edit and save a file with
+        TypeScript errors in VS Code. The editor shows the error, and your
+        TypeScript build or type-checking process can report or reject it,
+        depending on the project configuration.
+    </div>
+
+    <h5 class="mt-3">6. TypeScript is a Superset of JavaScript</h5>
+
+    <p>
+        What does the phrase <strong>"TypeScript is a superset of JavaScript"</strong>
+        actually mean?
+    </p>
+
+    <p>
+        It means TypeScript builds on JavaScript and adds additional capabilities,
+        especially static typing and other type-related features.
+    </p>
+
+    <div class="border rounded p-3 text-center mb-2">
+        <h5 class="mb-2">TypeScript = JavaScript + Additional Features</h5>
+        <div class="row g-2 text-start">
+            <div class="col-md-6">
+                <div class="bg-light rounded p-2 h-100">
+                    <strong>JavaScript</strong>
+                    <ul class="mb-0 mt-1 small">
+                        <li>Variables</li>
+                        <li>Functions</li>
+                        <li>Objects and Arrays</li>
+                        <li>Classes</li>
+                        <li>Promises</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="bg-primary bg-opacity-10 rounded p-2 h-100">
+                    <strong>TypeScript adds</strong>
+                    <ul class="mb-0 mt-1 small">
+                        <li>Static type checking</li>
+                        <li>Type annotations</li>
+                        <li>Interfaces</li>
+                        <li>Generics</li>
+                        <li>Advanced type features</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h5 class="mt-3">7. JavaScript Code vs TypeScript Code</h5>
+
+    <p>
+        The same functionality can be written in both JavaScript and TypeScript.
+        TypeScript lets us specify the expected input and output types.
+    </p>
+
+    <div class="row g-2">
+        <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+                <strong>JavaScript</strong>
+                <pre class="bg-light rounded p-2 mt-2 mb-0">
+    function greet(name) &lbrace;
+    return "Hello " + name;
+ &rbrace;
+</pre>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+                <strong>TypeScript</strong>
+                <pre class="bg-light rounded p-2 mt-2 mb-0"><code>function greet(name: string): string &lbrace;
+    return "Hello " + name;
+&rbrace;</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <p class="mt-2">
+        The second version adds type annotations:
+    </p>
+    <ul>
+        <li><code>name: string</code> – The function expects a string.</li>
+        <li><code>: string</code> after the parentheses – The function should return a string.</li>
+    </ul>
+
+    <div class="alert alert-info py-2 px-3 mb-2">
+        <strong>Important clarification:</strong>
+        Ordinary JavaScript code is generally valid TypeScript, but TypeScript's
+        strict type checking may identify errors in JavaScript code that has
+        implicit or incompatible types.
+    </div>
+
+    <h5 class="mt-3">8. How Does TypeScript Actually Work?</h5>
+
+    <p>
+        Browsers and Node.js execute JavaScript, not TypeScript type annotations.
+        Therefore, TypeScript code is processed and converted into JavaScript.
+    </p>
+
+    <div class="border rounded p-2">
+        <div class="row g-2 text-center align-items-center">
+            <div class="col-md-4">
+                <div class="bg-light rounded border p-2 h-100">
+                    <strong>TypeScript Source</strong>
+                    <div class="small mt-1">app.ts</div>
+                    <pre class="bg-white rounded p-2 mt-2 mb-0 text-start"><code>function greet(
+    name: string
+): string &lbrace;
+    return `Hello $&lbrace;name&rbrace;`;
+&rbrace;</code></pre>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-2">
+                    <div class="badge bg-primary mb-2">Compiler / Build Tool</div>
+                    <div class="fw-semibold">Type Checking</div>
+                    <div class="small">Checks types and removes or transforms TypeScript-specific syntax.</div>
+                    <div class="fs-3">↓</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="bg-light rounded border p-2 h-100">
+                    <strong>JavaScript Output</strong>
+                    <div class="small mt-1">app.js</div>
+                    <pre class="bg-white rounded p-2 mt-2 mb-0 text-start"><code>function greet(name) &lbrace;
+    return `Hello $&lbrace;name&rbrace;`;
+&rbrace;</code></pre>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-2">
+            <span class="badge bg-success">JavaScript Runtime</span>
+            <div class="small mt-1">Browser or Node.js executes the generated JavaScript.</div>
+        </div>
+    </div>
+
+    <h5 class="mt-3">9. Why Do Type Annotations Disappear?</h5>
+
+    <p>
+        Notice that the <code>: string</code> annotations disappeared from
+        the generated JavaScript.
+    </p>
+
+    <div class="row g-2">
+        <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+                <strong>TypeScript</strong>
+                <pre class="bg-light rounded p-2 mt-2 mb-0"><code>function greet(name: string): string &lbrace;
+    return `Hello $&lbrace;name&rbrace;`;
+&rbrace;</code></pre>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+                <strong>Generated JavaScript</strong>
+                <pre class="bg-light rounded p-2 mt-2 mb-0"><code>function greet(name) &lbrace;
+    return `Hello $&lbrace;name&rbrace;`;
+&rbrace;</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-warning py-2 px-3 mt-2 mb-2">
+        <strong>Why?</strong>
+        TypeScript type annotations are used during development and type checking.
+        They are erased during compilation and do not automatically enforce types
+        at runtime.
+    </div>
+
+    <h5 class="mt-3">10. Why Use TypeScript in Large Applications?</h5>
+
+    <p>Let's connect this with your Angular experience.</p>
+
+    <p>An Angular application may contain:</p>
+    <div class="row g-2 mb-2">
+        <div class="col-4"><div class="border rounded p-2 text-center small">100+ Components</div></div>
+        <div class="col-4"><div class="border rounded p-2 text-center small">Multiple Services</div></div>
+        <div class="col-4"><div class="border rounded p-2 text-center small">API Integrations</div></div>
+    </div>
+
+    <p>
+        Without proper type definitions, developers must remember the expected
+        structure of objects, function parameters and API responses.
+        TypeScript helps make these expectations explicit.
+    </p>
+
+    <h5 class="mt-3">11. Major Benefits of TypeScript</h5>
+
+    <div class="row g-2">
+        <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+                <strong>1. Early Error Detection</strong>
+                <p class="small mb-1">Identifies incompatible values during development.</p>
+                <pre class="bg-light rounded p-2 mb-0"><code>function calculateTotal(
+    price: number,
+    quantity: number
+): number &lbrace;
+    return price * quantity;
+&rbrace;
+
+calculateTotal("100", 5);
+// Type error</code></pre>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+                <strong>2. Better Code Completion</strong>
+                <p class="small mb-1">The editor understands object structures and provides relevant suggestions.</p>
+                <pre class="bg-light rounded p-2 mb-0"><code>interface Employee &lbrace;
+    id: number;
+    name: string;
+    department: string;
+&rbrace;
+
+const employee: Employee = &lbrace;
+    id: 101,
+    name: "John",
+    department: "Engineering"
+&rbrace;;
+
+employee.department;</code></pre>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+                <strong>3. Safer Refactoring</strong>
+                <p class="small mb-0">
+                    When renaming a property used across multiple components
+                    and services, TypeScript helps identify affected references
+                    and incompatible usages.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+                <strong>4. Reusable and Predictable Code</strong>
+                <p class="small mb-0">
+                    Generics and well-defined function signatures help build
+                    reusable services, utility functions and API clients.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <h5 class="mt-3">12. JavaScript vs TypeScript – Major Differences</h5>
+
+    <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Feature</th>
+                    <th>JavaScript</th>
+                    <th>TypeScript</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Typing</td>
+                    <td>Dynamic</td>
+                    <td>Static type checking</td>
+                </tr>
+                <tr>
+                    <td>Type declarations</td>
+                    <td>Not required</td>
+                    <td>Supported</td>
+                </tr>
+                <tr>
+                    <td>Type errors</td>
+                    <td>Often discovered at runtime</td>
+                    <td>Many can be caught during development</td>
+                </tr>
+                <tr>
+                    <td>Interfaces</td>
+                    <td>No TypeScript-style interface system</td>
+                    <td>Supported</td>
+                </tr>
+                <tr>
+                    <td>Generics</td>
+                    <td>No static generic type system</td>
+                    <td>Supported</td>
+                </tr>
+                <tr>
+                    <td>Compilation</td>
+                    <td>Runs directly in JS environments</td>
+                    <td>Usually compiled or transformed into JavaScript</td>
+                </tr>
+                <tr>
+                    <td>Code completion</td>
+                    <td>Available</td>
+                    <td>Stronger type-aware tooling</td>
+                </tr>
+                <tr>
+                    <td>Refactoring</td>
+                    <td>Less type information</td>
+                    <td>Safer type-aware refactoring</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h5 class="mt-3">13. Final Mental Model</h5>
+
+    <div class="border rounded p-3 bg-light">
+        <h5 class="mb-2">TypeScript = JavaScript + Static Type System</h5>
+        <ul class="mb-0">
+            <li>JavaScript provides the core programming language and runtime behaviour.</li>
+            <li>TypeScript adds static type checking and additional development features.</li>
+            <li>The compiler checks types and produces JavaScript.</li>
+            <li>Type annotations are removed during compilation.</li>
+            <li>The generated JavaScript runs in browsers or Node.js.</li>
+            <li>TypeScript helps make large applications easier to maintain, refactor and scale.</li>
+        </ul>
+    </div>
+    <hr>
+    <!-- Topic: TypeScript Setup and Compiler -->
+
+<div class="container-fluid px-0">
+
+    <h3 class="mb-2">TypeScript Setup and Compiler</h3>
+
+    <p>
+        Before installing TypeScript, we need to understand three important things:
+    </p>
+
+    <div class="row g-2 mb-3">
+        <div class="col-md-4">
+            <div class="border rounded p-2 h-100">
+                <strong>1. Node.js</strong>
+                <p class="small mb-0">JavaScript runtime that executes JavaScript outside the browser.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="border rounded p-2 h-100">
+                <strong>2. npm</strong>
+                <p class="small mb-0">Installs and manages packages and project dependencies.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="border rounded p-2 h-100">
+                <strong>3. TypeScript Compiler (tsc)</strong>
+                <p class="small mb-0">Checks TypeScript types and generates JavaScript output when configured to emit.</p>
+            </div>
+        </div>
+    </div>
+
+    <h5 class="mt-3">1. What is Node.js?</h5>
+
+    <p>
+        Node.js is a JavaScript runtime that allows us to execute JavaScript
+        outside the browser.
+    </p>
+
+    <div class="code-block">
+        <pre class="bg-light border rounded p-2 mb-2"><code>// app.js
+
+console.log("Hello from Node.js!");</code></pre>
+    </div>
+
+    <p>We can execute this file using the terminal:</p>
+
+    <div class="code-block">
+        <pre class="bg-dark text-light rounded p-2 mb-2"><code>node app.js</code></pre>
+    </div>
+
+    <div class="alert alert-success py-2 px-3 mb-2">
+        <strong>Output:</strong>
+        <pre class="mb-0 mt-1"><code>Hello from Node.js!</code></pre>
+    </div>
+
+    <h5 class="mt-3">2. What is npm?</h5>
+
+    <p>
+        npm stands for <strong>Node Package Manager</strong>.
+        It is used to install and manage packages required by our projects.
+    </p>
+
+    <p>
+        Think about our Angular development experience. When we create an
+        Angular application, we install several packages:
+    </p>
+
+    <div class="row g-2 mb-2">
+        <div class="col-6 col-md-3">
+            <div class="border rounded p-2 text-center small">Angular</div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="border rounded p-2 text-center small">RxJS</div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="border rounded p-2 text-center small">Bootstrap</div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="border rounded p-2 text-center small">Third-party libraries</div>
+        </div>
+    </div>
+
+    <p>
+        How do these packages get installed into our projects?
+        We use npm.
+    </p>
+
+    <div class="code-block">
+        <pre class="bg-dark text-light rounded p-2 mb-2"><code>npm install typescript</code></pre>
+    </div>
+
+    <p>
+        This downloads the TypeScript package and makes it available
+        in our project.
+    </p>
+
+    <h5 class="mt-3">3. What is TypeScript Compiler (tsc)?</h5>
+
+    <p>
+        JavaScript cannot directly understand TypeScript-specific type annotation
+        syntax. So who checks and processes it?
+        The answer is <strong>TypeScript Compiler (tsc)</strong>.
+    </p>
+
+    <div class="code-block">
+        <pre class="bg-light border rounded p-2 mb-2"><code>let age: number = 30;</code></pre>
+    </div>
+
+    <p>The TypeScript compiler has three main responsibilities:</p>
+
+    <div class="row g-2 mb-2">
+        <div class="col-md-4">
+            <div class="border rounded p-2 h-100">
+                <strong>1. Type Checking</strong>
+                <p class="small mb-0">Identifies type errors and incompatible assignments.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="border rounded p-2 h-100">
+                <strong>2. Compilation</strong>
+                <p class="small mb-0">Removes or transforms TypeScript-specific syntax into JavaScript.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="border rounded p-2 h-100">
+                <strong>3. JavaScript Output</strong>
+                <p class="small mb-0">Generates JavaScript files when output emission is enabled.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-info py-2 px-3 mb-2">
+        <strong>Remember:</strong> <code>tsc</code> is provided by the TypeScript
+        package. Node.js executes JavaScript; TypeScript's compiler checks and
+        compiles TypeScript.
+    </div>
+
+    <h5 class="mt-3">4. Node.js vs npm vs TypeScript vs tsc</h5>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle mb-2">
+            <thead class="table-light">
+                <tr>
+                    <th>Technology</th>
+                    <th>Responsibility</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Node.js</strong></td>
+                    <td>Executes JavaScript.</td>
+                </tr>
+                <tr>
+                    <td><strong>npm</strong></td>
+                    <td>Installs and manages packages.</td>
+                </tr>
+                <tr>
+                    <td><strong>TypeScript</strong></td>
+                    <td>Provides static type checking and additional language features.</td>
+                </tr>
+                <tr>
+                    <td><strong>tsc</strong></td>
+                    <td>TypeScript compiler command-line tool.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h5 class="mt-3">5. Installing TypeScript</h5>
+
+    <p>
+        Now let's set up our first TypeScript project using the VS Code terminal.
+    </p>
+
+    <div class="border rounded p-2 mb-2">
+        <strong>Step 1 – Verify Node.js and npm</strong>
+        <p class="small mb-1">Check whether Node.js and npm are already installed.</p>
+        <div class="code-block">
+            <pre class="bg-dark text-light rounded p-2 mb-1"><code>node -v</code></pre>
+            <pre class="bg-dark text-light rounded p-2 mb-0"><code>npm -v</code></pre>
+        </div>
+    </div>
+
+    <div class="border rounded p-2 mb-2">
+        <strong>Step 2 – Create a Project Folder</strong>
+        <p class="small mb-1">Create a separate folder for our TypeScript learning.</p>
+        <div class="code-block">
+            <pre class="bg-dark text-light rounded p-2 mb-0"><code>mkdir typescript-strengthening
+cd typescript-strengthening</code></pre>
+        </div>
+    </div>
+
+    <div class="border rounded p-2 mb-2">
+        <strong>Step 3 – Initialize an npm Project</strong>
+        <div class="code-block mt-2">
+            <pre class="bg-dark text-light rounded p-2 mb-2"><code>npm init -y</code></pre>
+        </div>
+        <p class="small mb-1">
+            This creates a <code>package.json</code> file.
+        </p>
+        <div class="alert alert-light border py-2 px-3 mb-0">
+            <strong>package.json contains:</strong>
+            <ul class="small mb-0">
+                <li>Project information and metadata.</li>
+                <li>Dependencies and development dependencies.</li>
+                <li>Project scripts and configuration.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="border rounded p-2 mb-2">
+        <strong>Step 4 – Install TypeScript</strong>
+        <div class="code-block mt-2">
+            <pre class="bg-dark text-light rounded p-2 mb-2"><code>npm install --save-dev typescript</code></pre>
+        </div>
+        <strong>Why --save-dev?</strong>
+        <p class="small mb-0">
+            TypeScript compiler is a development/build-time tool in this workflow.
+            We need it during development and compilation, not as a runtime
+            dependency for the generated JavaScript application.
+        </p>
+    </div>
+
+    <div class="border rounded p-2 mb-2">
+        <strong>Step 5 – Verify TypeScript Installation</strong>
+        <div class="code-block mt-2">
+            <pre class="bg-dark text-light rounded p-2 mb-2"><code>npx tsc --version</code></pre>
+        </div>
+        <p class="small mb-0">
+            <code>npx</code> runs the locally installed TypeScript compiler
+            from our project.
+        </p>
+    </div>
+
+    <h5 class="mt-3">6. Creating Our First TypeScript File</h5>
+
+    <p>
+        Now create a file called <strong>app.ts</strong> in the project folder.
+    </p>
+
+    <div class="code-block">
+        <pre class="bg-light border rounded p-2 mb-2"><code>// app.ts
+
+let username: string = "John";
+let age: number = 30;
+
+function introduce(name: string, age: number): string &lbrace;
+    return `My name is $&lbrace;name&rbrace; and I am $&lbrace;age&rbrace; years old.`;
+&rbrace;
+
+const result = introduce(username, age);
+
+console.log(result);</code></pre>
+    </div>
+
+    <strong>Notice the following:</strong>
+    <ul>
+        <li><code>.ts</code> is the TypeScript file extension.</li>
+        <li>We can write ordinary JavaScript-compatible code inside it.</li>
+        <li>We can add TypeScript-specific type annotations.</li>
+        <li>We can use functions, variables, objects, classes and other JavaScript features.</li>
+    </ul>
+
+    <h5 class="mt-3">7. Compiling the TypeScript File</h5>
+
+    <p>
+        Open the terminal and execute:
+    </p>
+
+    <div class="code-block">
+        <pre class="bg-dark text-light rounded p-2 mb-2"><code>npx tsc app.ts</code></pre>
+    </div>
+
+    <p>What happens?</p>
+    <ul>
+        <li>The compiler reads <code>app.ts</code>.</li>
+        <li>It checks the TypeScript code for type errors.</li>
+        <li>It generates a JavaScript file named <code>app.js</code> when emission is enabled.</li>
+    </ul>
+
+    <div class="border rounded p-2 mb-2">
+        <strong>Project Folder Structure</strong>
+        <div class="bg-light rounded p-2 mt-2">
+            <div class="fw-semibold">typescript-strengthening/</div>
+            <div class="ps-3">📁 node_modules/</div>
+            <div class="ps-3">📄 app.ts <span class="badge bg-primary">Source file</span></div>
+            <div class="ps-3">📄 app.js <span class="badge bg-success">Generated file</span></div>
+            <div class="ps-3">📄 package.json</div>
+            <div class="ps-3">📄 package-lock.json</div>
+        </div>
+    </div>
+
+    <h5 class="mt-3">8. Understanding the Generated JavaScript</h5>
+
+    <p>
+        Open the generated <code>app.js</code>. You will see JavaScript code
+        conceptually similar to this:
+    </p>
+
+    <div class="code-block">
+        <pre class="bg-light border rounded p-2 mb-2"><code>// app.js
+
+let username = "John";
+let age = 30;
+
+function introduce(name, age) &lbrace;
+    return `My name is $&lbrace;name&rbrace; and I am $&lbrace;age&rbrace; years old.`;
+&rbrace;
+
+const result = introduce(username, age);
+
+console.log(result);</code></pre>
+    </div>
+
+    <p>What happened to these TypeScript annotations?</p>
+
+    <div class="row g-2">
+        <div class="col-md-4">
+            <div class="border rounded p-2 h-100 text-center">
+                <code>username: string</code>
+                <div class="text-success small mt-1">Removed</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="border rounded p-2 h-100 text-center">
+                <code>age: number</code>
+                <div class="text-success small mt-1">Removed</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="border rounded p-2 h-100 text-center">
+                <code>): string</code>
+                <div class="text-success small mt-1">Removed</div>
+            </div>
+        </div>
+    </div>
+
+    <p class="mt-2">
+        They disappeared because TypeScript type annotations are erased during
+        compilation. They are used for static checking, not for enforcing
+        types at JavaScript runtime.
+    </p>
+
+    <div class="alert alert-warning py-2 px-3 mb-2">
+        <strong>Important:</strong> TypeScript type annotations do not automatically
+        validate data received from APIs or users at runtime. Runtime validation
+        requires separate checks when needed.
+    </div>
+
+    <h5 class="mt-3">9. Executing the Generated JavaScript</h5>
+
+    <p>
+        Now that the JavaScript file has been generated, execute it using Node.js:
+    </p>
+
+    <div class="code-block">
+        <pre class="bg-dark text-light rounded p-2 mb-2"><code>node app.js</code></pre>
+    </div>
+
+    <div class="alert alert-success py-2 px-3 mb-2">
+        <strong>Output:</strong>
+        <pre class="mb-0 mt-1"><code>My name is John and I am 30 years old.</code></pre>
+    </div>
+
+    <h5 class="mt-3">10. Understanding the Complete Execution Flow</h5>
+
+    <div class="border rounded p-2 mb-2">
+        <div class="row g-2 text-center align-items-center">
+            <div class="col-md-3">
+                <div class="bg-light border rounded p-2 h-100">
+                    <strong>app.ts</strong>
+                    <div class="small">TypeScript source code</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="bg-primary bg-opacity-10 border rounded p-2 h-100">
+                    <strong>npx tsc app.ts</strong>
+                    <div class="small">TypeScript compiler</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="bg-light border rounded p-2 h-100">
+                    <strong>app.js</strong>
+                    <div class="small">Generated JavaScript</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="bg-success bg-opacity-10 border rounded p-2 h-100">
+                    <strong>node app.js</strong>
+                    <div class="small">Node.js runtime</div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-2">
+            <span class="badge bg-success">Program Output</span>
+            <div class="small mt-1">My name is John and I am 30 years old.</div>
+        </div>
+    </div>
+
+    <h5 class="mt-3">11. What About node app.ts?</h5>
+
+    <p>
+        You may notice that some recent Node.js versions can execute TypeScript
+        files directly:
+    </p>
+
+    <div class="code-block">
+        <pre class="bg-dark text-light rounded p-2 mb-2"><code>node app.ts</code></pre>
+    </div>
+
+    <p>
+        This is possible because modern Node.js versions support lightweight
+        TypeScript type stripping for supported TypeScript syntax.
+    </p>
+
+    <div class="alert alert-warning py-2 px-3 mb-2">
+        <strong>Important distinction:</strong>
+        Running <code>node app.ts</code> does not perform TypeScript type checking.
+        Node.js removes supported type syntax and executes the remaining code.
+        It also does not provide the full compilation features of <code>tsc</code>
+        or use your <code>tsconfig.json</code> settings.
+    </div>
+
+    <p>
+        For our TypeScript learning workflow, continue using
+        <code>npx tsc app.ts</code> followed by <code>node app.js</code>.
+        This helps us clearly understand type checking, compilation and execution
+        as separate stages.
+    </p>
+
+    <h5 class="mt-3">12. tsc vs node – Important Difference</h5>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle mb-2">
+            <thead class="table-light">
+                <tr>
+                    <th>Command</th>
+                    <th>Responsibility</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>npx tsc app.ts</code></td>
+                    <td>Checks and compiles the TypeScript file into JavaScript when emission is enabled.</td>
+                </tr>
+                <tr>
+                    <td><code>node app.js</code></td>
+                    <td>Executes the generated JavaScript file.</td>
+                </tr>
+                <tr>
+                    <td><code>npx tsc --version</code></td>
+                    <td>Displays the TypeScript compiler version.</td>
+                </tr>
+                <tr>
+                    <td><code>npx tsc --watch</code></td>
+                    <td>Watches project TypeScript files and recompiles when changes occur.</td>
+                </tr>
+                <tr>
+                    <td><code>npx tsc --init</code></td>
+                    <td>Creates a <code>tsconfig.json</code> configuration file.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h5 class="mt-3">13. What is tsconfig.json?</h5>
+
+    <p>
+        <code>tsconfig.json</code> is the TypeScript project configuration file.
+        It allows us to control how the TypeScript compiler behaves.
+    </p>
+
+    <div class="code-block">
+        <pre class="bg-dark text-light rounded p-2 mb-2"><code>npx tsc --init</code></pre>
+    </div>
+
+    <p>
+        This generates a <code>tsconfig.json</code> file containing compiler
+        configuration options. We will explore its important settings separately.
+    </p>
+
+    <div class="alert alert-primary py-2 px-3 mt-3 mb-2">
+        <strong>Final Mental Model</strong>
+        <ul class="mb-0">
+            <li><strong>Node.js:</strong> Executes JavaScript.</li>
+            <li><strong>npm:</strong> Installs and manages packages.</li>
+            <li><strong>TypeScript:</strong> Adds static type checking and language features.</li>
+            <li><strong>tsc:</strong> Checks TypeScript and generates JavaScript when configured.</li>
+            <li><strong>app.ts:</strong> Our TypeScript source file.</li>
+            <li><strong>app.js:</strong> Generated JavaScript file.</li>
+            <li><strong>tsconfig.json:</strong> Controls TypeScript compiler settings.</li>
+        </ul>
+    </div>
+
+</div>
+</div>
+</div>
