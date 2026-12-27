@@ -1,0 +1,1327 @@
+<div class="container mt-3">
+  <p routerLink="/typescript">
+    <a class="pe-auto text-secondary text-decoration-none"><-Back </a>
+  </p>
+  <h4>Special Types and Type Assertions</h4>
+  <div class="container-fluid px-0">
+    <!-- 1. ANY -->
+    <section class="mb-3">
+      <h6 class="fw-bold">1. any Type</h6>
+
+      <p class="mb-2">
+        The <code>any</code> type tells TypeScript to essentially stop checking
+        the type of a particular value.
+      </p>
+
+      <strong>1.1 Without any</strong>
+      <pre class="mb-2 mt-1"><code>let userName: string = "Kesava";
+
+userName = 100;       // TypeScript error
+userName = "Raaja";   // Valid</code></pre>
+
+      <p class="mb-2">TypeScript enforces the declared type.</p>
+
+      <strong>1.2 With any</strong>
+      <pre class="mb-2 mt-1"><code>let data: any = "Hello";
+
+data = 100;
+data = true;
+data = ["Angular", "React"];
+
+data = &lbrace;
+    name: "Kesava",
+    age: 30
+&rbrace;;
+
+console.log(data);</code></pre>
+
+      <p class="mb-2">
+        All these assignments are allowed because <code>any</code> disables
+        normal type checking for that value.
+      </p>
+
+      <strong>1.3 Biggest problem with any</strong>
+      <pre class="mb-2 mt-1"><code>let user: any = "Kesava";
+
+console.log(user.toUpperCase()); // Works
+
+console.log(user.toFixed(2));
+// No TypeScript error, but runtime error</code></pre>
+
+      <p class="mb-2">
+        <code>toFixed()</code> is a number method, not a string method.
+        TypeScript doesn't catch the mistake because <code>user</code> is
+        declared as <code>any</code>.
+      </p>
+
+      <strong>Another example – API response:</strong>
+      <pre class="mb-2 mt-1"><code>let apiResponse: any = &lbrace;
+    id: 101,
+    name: "Kesava",
+    salary: 50000
+&rbrace;;
+
+console.log(apiResponse.name); // Works
+
+console.log(apiResponse.department.toUpperCase());
+// No TypeScript error, but runtime error</code></pre>
+
+      <p class="mb-2">
+        The <code>department</code> property doesn't exist, but TypeScript
+        doesn't warn us.
+      </p>
+
+      <strong>Example – Runtime error:</strong>
+      <pre class="mb-2 mt-1"><code>let value: any = "Hello TypeScript";
+
+value = 100;
+value = true;
+
+console.log(value.toUpperCase());</code></pre>
+
+      <p class="small text-muted mb-2">
+        Runtime result:
+        <code>TypeError: value.toUpperCase is not a function</code>. The actual
+        value is a boolean, which does not have that method.
+      </p>
+
+      <div class="alert alert-warning py-2 px-3 mb-2">
+        <strong>Why should unnecessary any be avoided?</strong>
+        <p class="mb-0 mt-1">
+          Don't use <code>any</code> just to silence TypeScript errors.
+          Understand the expected data type and declare it properly.
+        </p>
+      </div>
+
+      <strong>Recommended approach – Define the object structure:</strong>
+      <pre class="mb-2 mt-1"><code>type Product = &lbrace;
+    name: string;
+    price: number;
+&rbrace;;
+
+function displayProduct(product: Product) &lbrace;
+    console.log(product.name.toUpperCase());
+    console.log(product.price.toFixed(2));
+&rbrace;
+
+displayProduct(&lbrace;
+    name: "Laptop",
+    price: 55000
+&rbrace;);</code></pre>
+
+      <strong>Not recommended:</strong>
+      <pre class="mb-0"><code>function displayProduct(product: any) &lbrace;
+    console.log(product.name.toUpperCase());
+    console.log(product.price.toFixed(2));
+&rbrace;</code></pre>
+    </section>
+
+    <hr class="my-3" />
+
+    <!-- 2. UNKNOWN -->
+    <section class="mb-3">
+      <h6 class="fw-bold">2. unknown Type</h6>
+
+      <span class="badge bg-success mb-2">Safer alternative to any</span>
+
+      <p class="mb-2">
+        Imagine receiving data from an external API. You don't know what type of
+        value you will receive.
+      </p>
+
+      <pre class="mb-2 mt-1"><code>let data: unknown = "Hello";
+
+data = 100;
+data = true;
+
+data = &lbrace;
+    name: "Kesava"
+&rbrace;;</code></pre>
+
+      <p class="mb-2">
+        All these assignments are valid. So far, <code>unknown</code> looks
+        similar to <code>any</code>. But there's an important difference.
+      </p>
+
+      <strong>2.1 Using properties and methods</strong>
+      <pre class="mb-2 mt-1"><code>let data: unknown = "Hello";
+
+console.log(data.toUpperCase()); // TypeScript error</code></pre>
+
+      <p class="mb-2">
+        TypeScript doesn't allow us to directly access properties or call
+        methods on an <code>unknown</code> value.
+      </p>
+
+      <strong>2.2 Narrowing the type first</strong>
+      <p class="mb-2">
+        We can check the actual type using <code>typeof</code>.
+      </p>
+
+      <pre class="mb-2 mt-1"><code>let data: unknown = "Hello";
+
+if (typeof data === "string") &lbrace;
+    console.log(data.toUpperCase());
+&rbrace;</code></pre>
+
+      <p class="mb-2">
+        Now TypeScript knows that <code>data</code> is a string inside the
+        <code>if</code> block.
+      </p>
+
+      <strong>Another example – Number:</strong>
+      <pre class="mb-2 mt-1"><code>let data: unknown = 100;
+
+if (typeof data === "number") &lbrace;
+    console.log(data.toFixed(2));
+&rbrace;</code></pre>
+
+      <p class="mb-2">
+        The <code>typeof</code> check narrows the type to <code>number</code>,
+        allowing us to use number methods safely.
+      </p>
+
+      <strong>2.3 Difference between any and unknown</strong>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle mb-2">
+          <thead class="table-light">
+            <tr>
+              <th>Feature</th>
+              <th>any</th>
+              <th>unknown</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Accepts any value</td>
+              <td>Yes</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td>Allows direct method calls</td>
+              <td>Yes</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td>Requires type checking first</td>
+              <td>No</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td>Type safety</td>
+              <td>Bypasses normal checking</td>
+              <td>Enforces checking before use</td>
+            </tr>
+            <tr>
+              <td>Recommended usage</td>
+              <td>Avoid unnecessary usage</td>
+              <td>Preferred for values of unknown type</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <strong>Compare the code:</strong>
+      <pre class="mb-2 mt-1"><code>let dataa: any = "Hello";
+
+// TypeScript allows both
+dataa.toUpperCase();
+dataa.toFixed(2);
+
+let data: unknown = "Hello";
+
+// TypeScript errors on both
+// data.toUpperCase();
+// data.toFixed(2);</code></pre>
+
+      <div class="alert alert-info py-2 px-3 mb-0">
+        <strong>Easy way to remember:</strong>
+        <ul class="mb-0 mt-1">
+          <li>
+            <code>any</code> = I don't know the type, and I don't want
+            TypeScript to check.
+          </li>
+          <li>
+            <code>unknown</code> = I don't know the type, so TypeScript must
+            make me check.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <hr class="my-3" />
+
+    <!-- 3. VOID -->
+    <section class="mb-3">
+      <h6 class="fw-bold">3. void Type (வெற்றிடம் / வெறுமை)</h6>
+
+      <p class="mb-2">
+        <code>void</code> is mainly used as a function return type. It indicates
+        that a function does not return a meaningful value.
+      </p>
+
+      <strong>3.1 Function without a return value</strong>
+      <pre class="mb-2 mt-1"><code>function displayMessage(): void &lbrace;
+    console.log("Hello TypeScript");
+&rbrace;
+
+displayMessage();</code></pre>
+
+      <strong>Here:</strong>
+      <ul class="mb-2">
+        <li><code>displayMessage()</code> executes its task.</li>
+        <li>It prints a message.</li>
+        <li>It doesn't return a meaningful value.</li>
+      </ul>
+
+      <p class="mb-2">That's why we use <code>void</code>.</p>
+
+      <strong>3.2 Function returning a value</strong>
+      <pre class="mb-2 mt-1"><code>function calculateTotal(): number &lbrace;
+    return 1000;
+&rbrace;
+
+function displayTotal(): void &lbrace;
+    console.log(1000);
+&rbrace;</code></pre>
+
+      <p class="mb-2">
+        The first function returns a number. The second function performs an
+        operation without returning a meaningful result.
+      </p>
+
+      <strong>3.3 Incorrect return type</strong>
+      <pre class="mb-2 mt-1"><code>function getUser(): void &lbrace;
+    return "Kesava"; // TypeScript error
+&rbrace;
+
+function getUserName(): string &lbrace;
+    return "Kesava"; // Valid
+&rbrace;</code></pre>
+
+      <strong>3.4 Arrow function returning void</strong>
+      <pre
+        class="mb-2 mt-1"
+      ><code>const printUserName = (name: string): void =&gt; &lbrace;
+    console.log(name);
+&rbrace;;
+
+printUserName("test");</code></pre>
+
+      <strong>3.5 Arrow function returning a number</strong>
+      <pre class="mb-2 mt-1"><code>const calculateSalary = (
+    basicSalary: number,
+    bonus: number
+): number =&gt; &lbrace;
+    return basicSalary + bonus;
+&rbrace;;
+
+let total = calculateSalary(2500, 500);
+
+console.log(total); // 3000</code></pre>
+
+      <div class="border rounded p-2">
+        <strong>Remember:</strong>
+        <p class="mb-0 mt-1">
+          <code>void</code> means the function does not provide a meaningful
+          return value to its caller. It is not the same as saying that the
+          function does nothing.
+        </p>
+      </div>
+    </section>
+
+    <hr class="my-3" />
+
+    <!-- 4. NEVER -->
+    <section class="mb-3">
+      <h6 class="fw-bold">4. never Type</h6>
+
+      <p class="mb-2">
+        In TypeScript, <code>never</code> represents a value that never occurs.
+      </p>
+
+      <p class="mb-2">
+        It is commonly used when a function never completes normally. For
+        example, when it always throws an error or runs indefinitely.
+      </p>
+
+      <strong>4.1 Function that throws an error</strong>
+      <pre
+        class="mb-2 mt-1"
+      ><code>function throwError(message: string): never &lbrace;
+    throw new Error(message);
+&rbrace;
+
+throwError("Something went wrong");</code></pre>
+
+      <p class="mb-2">
+        This function throws an error and never returns normally. That's why its
+        return type is <code>never</code>.
+      </p>
+
+      <strong>4.2 Function with an infinite loop</strong>
+      <pre class="mb-2 mt-1"><code>function runForever(): never &lbrace;
+    while (true) &lbrace;
+        console.log("Running...");
+    &rbrace;
+&rbrace;</code></pre>
+
+      <p class="mb-2">
+        This function never reaches a normal return statement. Therefore, its
+        return type is <code>never</code>.
+      </p>
+
+      <strong>4.3 Difference between void and never</strong>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="border rounded p-2 h-100">
+            <strong>void</strong>
+            <pre class="mb-2 mt-2"><code>function printMessage(): void &lbrace;
+    console.log("Hello");
+&rbrace;</code></pre>
+            <p class="small mb-0">
+              The function finishes normally but doesn't provide a meaningful
+              return value.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="border rounded p-2 h-100">
+            <strong>never</strong>
+            <pre class="mb-2 mt-2"><code>function fail(): never &lbrace;
+    throw new Error("Failed");
+&rbrace;</code></pre>
+            <p class="small mb-0">The function never completes normally.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-info py-2 px-3 mt-2 mb-0">
+        <strong>Easy way to remember:</strong>
+        <code>void</code> means no meaningful return value.
+        <code>never</code> means no normal completion at all.
+      </div>
+    </section>
+
+    <hr class="my-3" />
+
+    <!-- 5. NULL AND UNDEFINED -->
+    <section class="mb-3">
+      <h6 class="fw-bold">5. Understanding null and undefined</h6>
+
+      <p class="mb-2">
+        Both represent the absence of a usable value, but they are used in
+        slightly different situations.
+      </p>
+
+      <strong>5.1 null – Intentional absence of a value</strong>
+      <p class="mb-2">
+        We explicitly assign <code>null</code> when we want to represent that a
+        value is currently empty or unavailable.
+      </p>
+
+      <pre class="mb-2 mt-1"><code>let selectedUser: string | null = null;
+
+console.log(selectedUser); // null
+
+selectedUser = "Kesava";
+
+console.log(selectedUser); // Kesava</code></pre>
+
+      <p class="mb-2">
+        Here, <code>string | null</code> means the variable can contain either a
+        string or <code>null</code>.
+      </p>
+
+      <strong>5.2 undefined – Value not assigned or unavailable</strong>
+      <p class="mb-2">
+        A variable declared without an initial value has the value
+        <code>undefined</code>.
+      </p>
+
+      <pre class="mb-2 mt-1"><code>let userName: string | undefined;
+
+console.log(userName); // undefined
+
+userName = "Kesava";
+
+console.log(userName); // Kesava</code></pre>
+
+      <strong>5.3 Difference between null and undefined</strong>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>null</th>
+              <th>undefined</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Intentionally represents no value.</td>
+              <td>Represents an unassigned or unavailable value.</td>
+            </tr>
+            <tr>
+              <td>Usually assigned explicitly.</td>
+              <td>Often occurs automatically.</td>
+            </tr>
+            <tr>
+              <td>Common for explicitly empty data.</td>
+              <td>Common for missing properties or values.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. STRICT NULL CHECKING -->
+    <section class="mb-3">
+      <h6 class="fw-bold">6. Strict Null Checking</h6>
+
+      <p class="mb-2">
+        This is a TypeScript compiler feature that prevents accidental use of
+        <code>null</code> and <code>undefined</code>.
+      </p>
+
+      <strong>6.1 Without strict null checking</strong>
+      <p class="mb-2">Imagine:</p>
+
+      <pre class="mb-2 mt-1"><code>let userName: string = "Kesava";
+
+userName = null;
+userName = undefined;</code></pre>
+
+      <p class="mb-2">
+        When <code>strictNullChecks</code> is disabled, TypeScript allows these
+        assignments to a string variable.
+      </p>
+
+      <p class="mb-2">This can introduce unexpected runtime errors.</p>
+
+      <strong>6.2 With strict null checking</strong>
+      <pre class="mb-2 mt-1"><code>&lbrace;
+    "compilerOptions": &lbrace;
+        "strictNullChecks": true
+    &rbrace;
+&rbrace;</code></pre>
+
+      <p class="mb-2">Now consider:</p>
+      <pre class="mb-2"><code>let userName: string = "Kesava";
+
+userName = null;      // Error
+userName = undefined; // Error</code></pre>
+
+      <strong>Why?</strong>
+      <p class="mb-2">
+        Because <code>string</code>, <code>null</code> and
+        <code>undefined</code> are treated as separate types.
+      </p>
+
+      <strong>6.3 How to allow null explicitly</strong>
+      <p class="mb-2">Use a union type:</p>
+
+      <pre class="mb-2 mt-1"><code>let userName: string | null = "Kesava";
+
+userName = null;    // Valid
+userName = "Raaja"; // Valid</code></pre>
+
+      <strong>Similarly, allow undefined:</strong>
+      <pre class="mb-2 mt-1"><code>let email: string | undefined;
+
+email = undefined;        // Valid
+email = "test@gmail.com"; // Valid</code></pre>
+
+      <div class="alert alert-info py-2 px-3 mb-0">
+        <strong>Important:</strong>
+        When <code>strict: true</code> is enabled in <code>tsconfig.json</code>,
+        <code>strictNullChecks</code> is also enabled unless explicitly
+        overridden.
+      </div>
+    </section>
+
+    <!-- 7. REAL APPLICATION TYPE SELECTION -->
+    <section class="mb-3">
+      <h6 class="fw-bold">
+        7. Choosing the Right Type for Real Application Scenarios
+      </h6>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Real-world requirement</th>
+              <th>Recommended type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Username, email, address</td>
+              <td><code>string</code></td>
+            </tr>
+            <tr>
+              <td>Age, salary, quantity</td>
+              <td><code>number</code></td>
+            </tr>
+            <tr>
+              <td>Active/inactive status</td>
+              <td><code>boolean</code></td>
+            </tr>
+            <tr>
+              <td>List of names</td>
+              <td><code>string[]</code></td>
+            </tr>
+            <tr>
+              <td>List of employee objects</td>
+              <td><code>Employee[]</code></td>
+            </tr>
+            <tr>
+              <td>Property that may be absent</td>
+              <td><code>email?: string</code></td>
+            </tr>
+            <tr>
+              <td>Value that may be empty</td>
+              <td><code>string | null</code></td>
+            </tr>
+            <tr>
+              <td>Value whose type is not yet known</td>
+              <td><code>unknown</code></td>
+            </tr>
+            <tr>
+              <td>Function with no meaningful return value</td>
+              <td><code>void</code></td>
+            </tr>
+            <tr>
+              <td>Function that never completes normally</td>
+              <td><code>never</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="my-3" />
+
+    <!-- 8. TYPE ASSERTIONS -->
+    <section class="mb-3">
+      <h6 class="fw-bold">8. Type Assertions (வலியுறுத்தல்)</h6>
+
+      <p class="mb-2">
+        A type assertion tells TypeScript to treat a value as a particular type.
+      </p>
+
+      <div class="border rounded p-2 mb-2">
+        <strong>In simple terms:</strong>
+        <p class="mb-0 mt-1">
+          "We know the type of this value. Please treat it as this type."
+        </p>
+      </div>
+
+      <strong>8.1 Basic example</strong>
+      <pre class="mb-2 mt-1"><code>let value: unknown = "Hello TypeScript";
+
+// Tell TypeScript to treat value as string
+let message = value as string;
+
+console.log(message.toUpperCase());</code></pre>
+
+      <strong>Here:</strong>
+      <ul class="mb-2">
+        <li>Initially, <code>value</code> is <code>unknown</code>.</li>
+        <li>
+          <code>value as string</code> tells TypeScript to treat it as a string.
+        </li>
+        <li>
+          TypeScript now allows string methods such as
+          <code>toUpperCase()</code>.
+        </li>
+      </ul>
+
+      <strong>8.2 Another example</strong>
+      <pre class="mb-2 mt-1"><code>let data: unknown = 100;
+
+let result = data as number;
+
+console.log(result.toFixed(2));</code></pre>
+
+      <p class="mb-2">
+        TypeScript accepts this because we asserted that <code>data</code>
+        is a number.
+      </p>
+
+      <strong>8.3 Important – Assertion doesn't change the actual value</strong>
+      <pre class="mb-2 mt-1"><code>let data: unknown = "Hello";
+
+let result = data as number;
+
+console.log(result);
+console.log(typeof result);</code></pre>
+
+      <strong>Output:</strong>
+      <pre class="mb-2"><code>Hello
+string</code></pre>
+
+      <p class="mb-2">
+        Even though we asserted <code>number</code>, the actual JavaScript value
+        remains a string.
+      </p>
+
+      <strong>What happens when the value is actually a number?</strong>
+      <pre class="mb-2 mt-1"><code>let apiData: unknown = "Angular";
+
+apiData = 100;
+
+const result = apiData as string;
+
+console.log(result);
+console.log(typeof result);
+console.log(result.toUpperCase());</code></pre>
+
+      <strong>Output:</strong>
+      <pre class="mb-2"><code>100
+number
+TypeError: result.toUpperCase is not a function</code></pre>
+
+      <strong>Why?</strong>
+      <p class="mb-2">
+        The <code>as string</code> assertion doesn't convert the number into a
+        string. It only tells the TypeScript compiler to trust our statement.
+      </p>
+
+      <div class="alert alert-warning py-2 px-3 mb-0">
+        <strong>Important:</strong>
+        Type assertions do not perform runtime validation. Use them only when
+        you have independent knowledge that the value really has the asserted
+        type.
+      </div>
+    </section>
+
+    <!-- 9. ASSERTION VS CONVERSION -->
+    <section class="mb-3">
+      <h6 class="fw-bold">9. Type Assertion vs Type Conversion</h6>
+
+      <p class="mb-2">
+        These two concepts look similar, but they perform completely different
+        jobs.
+      </p>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="border rounded p-2 h-100">
+            <strong>9.1 Type Assertion (as)</strong>
+            <p class="small mt-1 mb-2">
+              Tells TypeScript how to treat a value. It does not change the
+              actual value.
+            </p>
+            <pre class="mb-2"><code>let value: unknown = 100;
+
+let result = value as string;
+
+console.log(result);
+console.log(typeof result);</code></pre>
+            <strong>Output:</strong>
+            <pre class="mb-0"><code>100
+number</code></pre>
+            <p class="small text-muted mt-2 mb-0">
+              TypeScript considers the result a string, but JavaScript still has
+              the original number.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="border rounded p-2 h-100">
+            <strong>9.2 Type Conversion</strong>
+            <p class="small mt-1 mb-2">
+              Actually converts a value from one type to another.
+            </p>
+            <pre class="mb-2"><code>let value: number = 100;
+
+let result = String(value);
+
+console.log(result);
+console.log(typeof result);</code></pre>
+            <strong>Output:</strong>
+            <pre class="mb-0"><code>100
+string</code></pre>
+            <p class="small text-muted mt-2 mb-0">
+              JavaScript converts the number into a string.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <strong class="d-block mt-3">String to Number conversion:</strong>
+      <pre class="mb-2 mt-1"><code>let value: string = "500";
+
+let result = Number(value);
+
+console.log(result);
+console.log(typeof result);</code></pre>
+
+      <strong>Output:</strong>
+      <pre class="mb-2"><code>500
+number</code></pre>
+
+      <strong>Side-by-side comparison:</strong>
+      <pre class="mb-2 mt-1"><code>let value: unknown = 100;
+
+// Type assertion
+let assertionResult = value as string;
+
+// Type conversion
+let conversionResult = String(value);
+
+console.log(typeof assertionResult); // number
+console.log(typeof conversionResult); // string</code></pre>
+
+      <div class="border rounded p-2">
+        <strong>Remember:</strong>
+        <ul class="mb-0 mt-1">
+          <li>
+            <code>as</code> changes TypeScript's understanding of a value.
+          </li>
+          <li>
+            <code>String()</code>, <code>Number()</code> and
+            <code>Boolean()</code> perform JavaScript conversions.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 10. API ASSERTION -->
+    <section class="mb-3">
+      <h6 class="fw-bold">
+        10. Why Type Assertions Do Not Validate Runtime Data
+      </h6>
+
+      <p class="mb-2">
+        Consider an API response. Suppose our application expects this
+        structure:
+      </p>
+
+      <pre class="mb-2 mt-1"><code>type User = &lbrace;
+    id: number;
+    name: string;
+    email: string;
+&rbrace;;</code></pre>
+
+      <p class="mb-2">But we receive this data from an external API:</p>
+
+      <pre class="mb-2 mt-1"><code>const apiResponse: unknown = &lbrace;
+    id: 101,
+    name: "Kesava",
+    email: 500
+&rbrace;;
+
+const user = apiResponse as User;
+
+console.log(user.name.toUpperCase());
+console.log(user.email.toLowerCase());</code></pre>
+
+      <strong>What happens?</strong>
+      <ul class="mb-2">
+        <li>TypeScript accepts the assertion.</li>
+        <li>TypeScript considers <code>user.email</code> to be a string.</li>
+        <li>
+          But the actual API response contains a number for <code>email</code>.
+        </li>
+        <li>Calling <code>toLowerCase()</code> produces a runtime error.</li>
+      </ul>
+
+      <strong>Why does this happen?</strong>
+      <p class="mb-2">Because this statement:</p>
+
+      <pre class="mb-2"><code>const user = apiResponse as User;</code></pre>
+
+      <p class="mb-2">
+        does not inspect the actual object. It simply tells TypeScript:
+      </p>
+
+      <div class="border rounded p-2 mb-2">
+        "Trust me, this value follows the User structure."
+      </div>
+
+      <div class="alert alert-info py-2 px-3 mb-0">
+        <strong>Real-world best practice:</strong>
+        For external API responses and other untrusted data, receive the value
+        as <code>unknown</code> and validate its structure at runtime before
+        treating it as a trusted application type.
+      </div>
+    </section>
+
+    <hr class="my-3" />
+
+    <!-- 11. NON NULL ASSERTION -->
+    <section class="mb-3">
+      <h6 class="fw-bold">11. Non-null Assertion Operator (!)</h6>
+
+      <p class="mb-2">The non-null assertion operator tells TypeScript:</p>
+
+      <div class="border rounded p-2 mb-2">
+        "Trust me, this value is not null or undefined."
+      </div>
+
+      <strong>11.1 Without non-null assertion</strong>
+      <pre class="mb-2 mt-1"><code>let userName: string | null = "Kesava";
+
+console.log(userName.toUpperCase());</code></pre>
+
+      <p class="mb-2">
+        This works because TypeScript knows the initial value is a string.
+      </p>
+
+      <p class="mb-2">
+        But consider a function that accepts either a string or null:
+      </p>
+
+      <pre
+        class="mb-2 mt-1"
+      ><code>function printName(name: string | null): void &lbrace;
+    console.log(name.toUpperCase());
+&rbrace;</code></pre>
+
+      <p class="mb-2">
+        <span class="badge bg-danger">TypeScript error</span>
+        Because <code>name</code> could be <code>null</code>.
+      </p>
+
+      <strong>11.2 Using the ! operator</strong>
+      <pre
+        class="mb-2 mt-1"
+      ><code>function printName(name: string | null): void &lbrace;
+    console.log(name!.toUpperCase());
+&rbrace;
+
+printName("Kesava");</code></pre>
+
+      <p class="mb-2">
+        Here, <code>name!</code> tells TypeScript to treat the value as non-null
+        and non-undefined.
+      </p>
+
+      <strong>11.3 Important danger</strong>
+      <pre class="mb-2 mt-1"><code>printName(null);</code></pre>
+
+      <p class="mb-2">
+        TypeScript accepts this because we used <code>!</code>. But JavaScript
+        throws a runtime error because <code>null</code> doesn't have a
+        <code>toUpperCase()</code> method.
+      </p>
+
+      <div class="alert alert-warning py-2 px-3 mb-0">
+        <strong>Remember:</strong>
+        <code>!</code> does not check or convert the actual value. It only
+        suppresses the null/undefined warning.
+      </div>
+    </section>
+
+    <!-- 12. OPTIONAL CHAINING -->
+    <section class="mb-3">
+      <h6 class="fw-bold">
+        12. Optional Chaining (?.) vs Non-null Assertion (!)
+      </h6>
+
+      <p class="mb-2">
+        These operators look similar, but their behaviour is very different.
+      </p>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="border rounded p-2 h-100">
+            <strong>Optional chaining (?.)</strong>
+            <span class="badge bg-success mb-2">Runtime protection</span>
+            <pre class="mb-2"><code>email?.toLowerCase();</code></pre>
+            <ul class="small mb-0">
+              <li>Checks whether the value is null or undefined.</li>
+              <li>If nullish, returns undefined.</li>
+              <li>Otherwise, executes the method.</li>
+              <li>Execution can continue normally.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="border rounded p-2 h-100">
+            <strong>Non-null assertion (!)</strong>
+            <span class="badge bg-warning text-dark mb-2"
+              >Compile-time assertion only</span
+            >
+            <pre class="mb-2"><code>email!.toLowerCase();</code></pre>
+            <ul class="small mb-0">
+              <li>Does not check the actual value.</li>
+              <li>Tells TypeScript to trust the developer.</li>
+              <li>If the value is nullish, a runtime error occurs.</li>
+              <li>An uncaught error interrupts the current execution flow.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <strong class="d-block mt-3">12.1 What happens when we use both?</strong>
+
+      <strong>Using optional chaining:</strong>
+      <pre class="mb-2 mt-1"><code>let email: string | undefined = undefined;
+
+console.log(email?.toLowerCase());
+console.log("Next statement");</code></pre>
+
+      <strong>Output:</strong>
+      <pre class="mb-2"><code>undefined
+Next statement</code></pre>
+
+      <strong>Using non-null assertion:</strong>
+      <pre class="mb-2 mt-1"><code>let email: string | undefined = undefined;
+
+console.log(email!.toLowerCase());
+console.log("Next statement");</code></pre>
+
+      <strong>Output:</strong>
+      <pre
+        class="mb-2"
+      ><code>TypeError: Cannot read properties of undefined</code></pre>
+
+      <p class="mb-2">
+        The next statement won't execute because the error is uncaught.
+      </p>
+
+      <strong>12.2 When should we use each one?</strong>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Situation</th>
+              <th>Recommended approach</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Value might be null or undefined</td>
+              <td><code>?.</code></td>
+            </tr>
+            <tr>
+              <td>Property may not exist</td>
+              <td><code>?.</code></td>
+            </tr>
+            <tr>
+              <td>You want a fallback value</td>
+              <td><code>??</code></td>
+            </tr>
+            <tr>
+              <td>
+                You have verified a value is present, but TypeScript cannot
+                infer it
+              </td>
+              <td><code>!</code> cautiously</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="small text-muted mt-2">
+        Note: Optional chaining checks only for null or undefined. It does not
+        validate that a property or method has the expected type.
+      </div>
+    </section>
+
+    <hr class="my-3" />
+
+    <!-- 13. AS CONST -->
+    <section class="mb-3">
+      <h6 class="fw-bold">13. as const</h6>
+
+      <p class="mb-2">
+        <code>as const</code> tells TypeScript to preserve the exact literal
+        values instead of widening them to general types.
+      </p>
+
+      <strong>13.1 Without as const</strong>
+      <pre class="mb-2 mt-1"><code>let user = &lbrace;
+    name: "Kesava",
+    role: "admin"
+&rbrace;;</code></pre>
+
+      <strong>TypeScript infers:</strong>
+      <pre class="mb-2"><code>&lbrace;
+    name: string;
+    role: string;
+&rbrace;</code></pre>
+
+      <p class="mb-2">
+        Notice that <code>"admin"</code> becomes the general type
+        <code>string</code>.
+      </p>
+
+      <strong>13.2 With as const</strong>
+      <pre class="mb-2 mt-1"><code>let user = &lbrace;
+    name: "Kesava",
+    role: "admin"
+&rbrace; as const;</code></pre>
+
+      <strong>TypeScript infers:</strong>
+      <pre class="mb-2"><code>&lbrace;
+    readonly name: "Kesava";
+    readonly role: "admin";
+&rbrace;</code></pre>
+
+      <p class="mb-2">
+        Now the properties have their exact literal types and are readonly.
+      </p>
+
+      <strong>13.3 What happens when we modify properties?</strong>
+      <pre class="mb-2 mt-1"><code>const user = &lbrace;
+    name: "Kesava",
+    role: "admin"
+&rbrace; as const;
+
+user.name = "Raj";  // Error
+user.role = "user"; // Error</code></pre>
+
+      <p class="mb-2">
+        Both assignments are rejected because the properties are readonly.
+      </p>
+
+      <strong>13.4 as const with arrays</strong>
+      <p class="mb-2">Without <code>as const</code>:</p>
+
+      <pre
+        class="mb-2 mt-1"
+      ><code>const technologies = ["Angular", "React", "Node.js"];
+
+// Inferred type: string[]
+
+technologies.push("Vue"); // Valid</code></pre>
+
+      <p class="mb-2">With <code>as const</code>:</p>
+
+      <pre class="mb-2 mt-1"><code>const technologies = [
+    "Angular",
+    "React",
+    "Node.js"
+] as const;</code></pre>
+
+      <strong>Inferred type:</strong>
+      <pre
+        class="mb-2"
+      ><code>readonly ["Angular", "React", "Node.js"]</code></pre>
+
+      <strong>Now:</strong>
+      <pre class="mb-2"><code>technologies.push("Vue"); // Error
+technologies[0] = "Vue";  // Error</code></pre>
+
+      <p class="mb-2">
+        The array is treated as a readonly tuple with fixed literal values.
+      </p>
+
+      <strong>13.5 Real-world example – Application configuration</strong>
+      <pre class="mb-2 mt-1"><code>const APP_CONFIG = &lbrace;
+    environment: "production",
+    apiUrl: "https://api.example.com",
+    retryCount: 3,
+    features: ["login", "dashboard"]
+&rbrace; as const;</code></pre>
+
+      <p class="mb-2">
+        This preserves the exact values and prevents accidental modification
+        through TypeScript.
+      </p>
+
+      <strong>Another example:</strong>
+      <pre class="mb-2 mt-1"><code>const appSettings = &lbrace;
+    theme: "dark",
+    language: "en",
+    maxUsers: 100,
+    roles: ["admin", "user", "guest"]
+&rbrace; as const;
+
+appSettings.theme = "light"; // Error
+appSettings.maxUsers = 300;  // Error
+appSettings.roles.push("super admin"); // Error
+
+console.log(appSettings.roles[0]);
+console.log(appSettings);</code></pre>
+
+      <div class="alert alert-warning py-2 px-3 mb-0">
+        <strong>Important – Compile-time vs runtime:</strong>
+        <code>as const</code> does not freeze the JavaScript object or array at
+        runtime. It only adds readonly and literal-type restrictions during
+        TypeScript checking. If emitted JavaScript is executed despite compiler
+        errors, the underlying values can still be changed.
+      </div>
+    </section>
+
+    <hr class="my-3" />
+
+    <!-- 14. LITERAL TYPES -->
+    <section class="mb-3">
+      <h6 class="fw-bold">14. Understanding Literal Types</h6>
+
+      <p class="mb-2">
+        A literal type allows a variable to hold one specific value instead of
+        accepting every value of a general type.
+      </p>
+
+      <strong>14.1 General type vs literal type</strong>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="border rounded p-2 h-100">
+            <strong>General string type</strong>
+            <pre class="mb-2 mt-2"><code>let status: string = "active";
+
+status = "inactive";  // Valid
+status = "pending";   // Valid
+status = "completed"; // Valid</code></pre>
+            <span class="badge bg-primary">Any string value is allowed</span>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="border rounded p-2 h-100">
+            <strong>String literal type</strong>
+            <pre class="mb-2 mt-2"><code>let status: "active" = "active";
+
+status = "inactive"; // Error
+status = "pending";  // Error</code></pre>
+            <span class="badge bg-success">Only "active" is allowed</span>
+          </div>
+        </div>
+      </div>
+
+      <strong class="d-block mt-3"
+        >14.2 Multiple literal values using union (|)</strong
+      >
+
+      <p class="mb-2">
+        We can allow a specific set of values using a union of literal types.
+      </p>
+
+      <pre
+        class="mb-2 mt-1"
+      ><code>let status: "pending" | "success" | "failed" = "pending";
+
+status = "success";   // Valid
+status = "failed";    // Valid
+status = "cancelled"; // Error</code></pre>
+
+      <strong>14.3 Real-world example – Order status</strong>
+      <pre class="mb-2 mt-1"><code>let orderStatus:
+    "placed" | "shipped" | "delivered" | "cancelled" = "placed";
+
+orderStatus = "shipped";    // Valid
+orderStatus = "delivered";  // Valid
+orderStatus = "processing"; // Error</code></pre>
+
+      <p class="mb-2">
+        This prevents accidentally assigning unsupported order statuses.
+      </p>
+
+      <strong>14.4 Literal types in functions</strong>
+      <pre class="mb-2 mt-1"><code>function updateOrder(
+    status: "placed" | "shipped" | "delivered"
+): void &lbrace;
+    console.log("Order status:", status);
+&rbrace;
+
+updateOrder("shipped");   // Valid
+
+updateOrder("cancelled"); // Error</code></pre>
+
+      <p class="mb-2">
+        The function accepts only the explicitly declared order statuses.
+      </p>
+
+      <strong>14.5 Connection with const and let</strong>
+      <pre class="mb-2 mt-1"><code>let userStatus = "active";
+// Inferred type: string
+
+const accountStatus = "active";
+// Inferred type: "active"</code></pre>
+
+      <ul class="mb-0">
+        <li>
+          <code>let</code> variables can be reassigned, so TypeScript generally
+          infers a wider type such as <code>string</code>.
+        </li>
+        <li>
+          <code>const</code> variables cannot be reassigned, so TypeScript can
+          preserve the exact literal type <code>"active"</code>.
+        </li>
+      </ul>
+    </section>
+
+    <hr class="my-3" />
+
+    <!-- 15. FINAL SUMMARY -->
+    <section class="border rounded p-2">
+      <h6 class="fw-bold mb-2">
+        15. Quick Summary – Special Types and Assertions
+      </h6>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Concept</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>any</code></td>
+              <td>Bypasses normal type checking.</td>
+            </tr>
+            <tr>
+              <td><code>unknown</code></td>
+              <td>Accepts any value but requires checking before use.</td>
+            </tr>
+            <tr>
+              <td><code>void</code></td>
+              <td>Function provides no meaningful return value.</td>
+            </tr>
+            <tr>
+              <td><code>never</code></td>
+              <td>Function never completes normally.</td>
+            </tr>
+            <tr>
+              <td><code>null</code></td>
+              <td>Explicitly represents absence of a value.</td>
+            </tr>
+            <tr>
+              <td><code>undefined</code></td>
+              <td>Represents an unassigned or unavailable value.</td>
+            </tr>
+            <tr>
+              <td><code>strictNullChecks</code></td>
+              <td>Requires explicit handling of null and undefined.</td>
+            </tr>
+            <tr>
+              <td><code>as</code></td>
+              <td>Asserts a type without changing the runtime value.</td>
+            </tr>
+            <tr>
+              <td><code>String()</code>, <code>Number()</code></td>
+              <td>Perform actual JavaScript type conversion.</td>
+            </tr>
+            <tr>
+              <td><code>!</code></td>
+              <td>Suppresses a null/undefined type warning.</td>
+            </tr>
+            <tr>
+              <td><code>?.</code></td>
+              <td>Safely accesses properties or methods on nullish values.</td>
+            </tr>
+            <tr>
+              <td><code>as const</code></td>
+              <td>Preserves literal types and applies readonly typing.</td>
+            </tr>
+            <tr>
+              <td>Literal types</td>
+              <td>Restrict values to specific predefined values.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>

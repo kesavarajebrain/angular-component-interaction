@@ -1,0 +1,684 @@
+<div class="container mt-3">
+  <p routerLink="/typescript">
+    <a class="pe-auto text-secondary text-decoration-none"><-Back </a>
+  </p>
+  <h4>Object Modelling & Funtions</h4>
+  <div class="container-fluid px-0">
+  <h5 class="mb-3">Type Alias</h5>
+
+  <!-- 1. Introduction -->
+  <section class="mb-3">
+    <h6 class="fw-bold">1. What is a Type Alias?</h6>
+
+    <p class="mb-2">
+      A <strong>Type Alias</strong> allows us to give a custom name to an existing type.
+    </p>
+
+    <p class="mb-2">
+      Think of it as creating a reusable name for a type instead of repeatedly
+      writing the same type definition.
+    </p>
+
+    <strong>1.1 Without a Type Alias</strong>
+    <pre class="mb-2 mt-1"><code>let userId: number = 101;
+let employeeId: number = 102;
+let customerId: number = 103;</code></pre>
+
+    <p class="mb-2">All three variables use the <code>number</code> type.</p>
+
+    <strong>1.2 Using a Type Alias</strong>
+    <pre class="mb-2 mt-1"><code>type UserId = number;
+
+let userId: UserId = 101;
+let employeeId: UserId = 102;
+let customerId: UserId = 103;</code></pre>
+
+    <strong>Here:</strong>
+    <ul class="mb-2">
+      <li><code>type</code> is the TypeScript keyword.</li>
+      <li><code>UserId</code> is our custom type name.</li>
+      <li><code>number</code> is the original type.</li>
+    </ul>
+
+    <p class="mb-2">
+      All three variables still receive normal number type checking.
+    </p>
+
+    <strong>1.3 Type Alias does not create a new distinct (தனித்துவமான) type</strong>
+    <pre class="mb-2 mt-1"><code>type UserId = number;
+
+let id: UserId = 100;
+
+let anotherId: number = id; // Valid
+
+let thirdId: UserId = 200;  // Valid</code></pre>
+
+    <p class="mb-2">
+      <code>UserId</code> and <code>number</code> are compatible because
+      the alias simply gives an existing type a new name.
+    </p>
+
+    <div class="border rounded p-2">
+      <strong>Why are Type Aliases useful?</strong>
+      <p class="mb-2 mt-1">
+        Imagine a large application with hundreds of variables and functions.
+        Instead of repeatedly using complicated type definitions, we can
+        define a type once and reuse it.
+      </p>
+      <ul class="mb-0">
+        <li>Code readability.</li>
+        <li>Reusability.</li>
+        <li>Maintainability.</li>
+        <li>Consistency across components and services.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. Primitive aliases -->
+  <section class="mb-3">
+    <h6 class="fw-bold">2. Type Aliases for Primitive Types</h6>
+
+    <p class="mb-2">
+      We can create aliases for primitive types such as
+      <code>number</code>, <code>string</code> and <code>boolean</code>.
+    </p>
+
+    <strong>Practical example:</strong>
+    <pre class="mb-2 mt-1"><code>type Id = number;
+type Name = string;
+
+let productId: Id = 90;
+let productName: Name = "Laptop";
+
+console.log(productId);   // 90
+console.log(productName); // Laptop
+
+// productId = "string"; // Error
+// productName = 90;     // Error</code></pre>
+
+    <p class="mb-0">
+      Even though we use custom names, TypeScript still enforces the original
+      primitive types.
+    </p>
+  </section>
+
+  <hr class="my-3">
+
+  <!-- 3. Object aliases -->
+  <section class="mb-3">
+    <h6 class="fw-bold">3. Type Aliases for Objects</h6>
+
+    <p class="mb-2">
+      Type Aliases become especially useful when we have multiple objects
+      with the same structure.
+    </p>
+
+    <strong>3.1 Without a Type Alias</strong>
+    <pre class="mb-2 mt-1"><code>let employee: &lbrace;
+    id: number;
+    name: string;
+    salary: number;
+&rbrace; = &lbrace;
+    id: 101,
+    name: "Raaja",
+    salary: 30000
+&rbrace;;
+
+let manager: &lbrace;
+    id: number;
+    name: string;
+    salary: number;
+&rbrace; = &lbrace;
+    id: 102,
+    name: "John",
+    salary: 50000
+&rbrace;;</code></pre>
+
+    <p class="mb-2">
+      Notice that we are repeating the same object structure.
+    </p>
+
+    <strong>3.2 With a Type Alias</strong>
+    <pre class="mb-2 mt-1"><code>type Employee = &lbrace;
+    id: number;
+    name: string;
+    salary: number;
+&rbrace;;
+
+let employee: Employee = &lbrace;
+    id: 101,
+    name: "Raaja",
+    salary: 30000
+&rbrace;;
+
+let manager: Employee = &lbrace;
+    id: 102,
+    name: "John",
+    salary: 50000
+&rbrace;;</code></pre>
+
+    <p class="mb-2">
+      Now we define the structure only once and reuse it wherever required.
+    </p>
+
+    <div class="border rounded p-2">
+      <strong>Key understanding:</strong>
+      <p class="mb-0 mt-1">
+        The <code>Employee</code> alias acts as a reusable contract.
+        Every object assigned to it must satisfy the declared structure.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. Optional readonly -->
+  <section class="mb-3">
+    <h6 class="fw-bold">4. Type Aliases with Optional and Readonly Properties</h6>
+
+    <p class="mb-2">
+      We can also include optional and readonly properties inside a Type Alias.
+    </p>
+
+    <pre class="mb-2 mt-1"><code>type Employee = &lbrace;
+    readonly id: number;
+    name: string;
+    salary: number;
+    email?: string;
+&rbrace;;</code></pre>
+
+    <strong>Here:</strong>
+    <ul class="mb-2">
+      <li><code>id</code> cannot be reassigned through TypeScript.</li>
+      <li><code>name</code> is mandatory.</li>
+      <li><code>salary</code> is mandatory.</li>
+      <li><code>email</code> is optional.</li>
+    </ul>
+
+    <strong>Practical example – Product:</strong>
+    <pre class="mb-2 mt-1"><code>type Product = &lbrace;
+    readonly id: number;
+    name: string;
+    price: number;
+    category: string;
+    description?: string;
+&rbrace;;
+
+let saleProduct: Product = &lbrace;
+    category: "Home Appliances",
+    id: 45,
+    name: "Cooker",
+    price: 2000
+&rbrace;;
+
+let anotherProduct: Product = &lbrace;
+    id: 46,
+    name: "Mixer",
+    price: 3000,
+    category: "Home Appliances",
+    description: "No warranty"
+&rbrace;;
+
+// saleProduct.id = 50; // Error: readonly property</code></pre>
+
+    <strong>Using the Product type in a function:</strong>
+    <pre class="mb-2 mt-1"><code>function displayProduct(product: Product): void &lbrace;
+    console.log(product.name);
+    console.log(product.price);
+    console.log(product.description);
+&rbrace;
+
+displayProduct(anotherProduct);
+displayProduct(saleProduct);</code></pre>
+
+    <strong>Output:</strong>
+    <pre class="mb-2"><code>Mixer
+3000
+No warranty
+Cooker
+2000
+undefined</code></pre>
+
+    <div class="alert alert-info py-2 px-3 mb-0">
+      <strong>Why is undefined printed?</strong>
+      <p class="mb-0 mt-1">
+        The <code>description</code> property is optional. Since
+        <code>saleProduct</code> does not provide it, accessing that property
+        returns <code>undefined</code>.
+      </p>
+    </div>
+  </section>
+
+  <hr class="my-3">
+
+  <!-- 5. Array aliases -->
+  <section class="mb-3">
+    <h6 class="fw-bold">5. Type Aliases for Arrays</h6>
+
+    <p class="mb-2">
+      We can also create aliases for array types.
+    </p>
+
+    <strong>5.1 Without a Type Alias</strong>
+    <pre class="mb-2 mt-1"><code>let productIds: number[] = [101, 102, 103];</code></pre>
+
+    <strong>5.2 Using a Type Alias</strong>
+    <pre class="mb-2 mt-1"><code>type ProductIds = number[];
+
+let productIds: ProductIds = [101, 102, 103];
+
+let anotherProductIds: ProductIds = [104, 105];</code></pre>
+
+    <p class="mb-2">
+      Instead of writing <code>number[]</code> repeatedly, we can reuse
+      the <code>ProductIds</code> alias.
+    </p>
+
+    <strong>5.3 Type Alias for an Array of Objects</strong>
+    <pre class="mb-2 mt-1"><code>type Product = &lbrace;
+    id: number;
+    name: string;
+    price: number;
+&rbrace;;
+
+type ProductList = Product[];
+
+const products: ProductList = [
+    &lbrace; id: 1, name: "Laptop", price: 55000 &rbrace;,
+    &lbrace; id: 2, name: "Mobile", price: 25000 &rbrace;
+];</code></pre>
+
+    <p class="mb-0">
+      Here, <code>ProductList</code> represents an array of
+      <code>Product</code> objects. Every element must follow the
+      <code>Product</code> structure.
+    </p>
+  </section>
+
+  <hr class="my-3">
+
+  <!-- 6. Function aliases -->
+  <section class="mb-3">
+    <h6 class="fw-bold">6. Type Aliases for Functions</h6>
+
+    <p class="mb-2">
+      Type Aliases can also represent function types. This is useful when
+      multiple functions share the same parameter and return types.
+    </p>
+
+    <strong>6.1 Without a Type Alias</strong>
+    <pre class="mb-2 mt-1"><code>function calculateTotal(
+    price: number,
+    quantity: number
+): number &lbrace;
+    return price * quantity;
+&rbrace;
+
+function calculateDiscount(
+    price: number,
+    discount: number
+): number &lbrace;
+    return price - discount;
+&rbrace;</code></pre>
+
+    <p class="mb-2">
+      Both functions accept two numbers and return a number.
+    </p>
+
+    <strong>6.2 Using a Function Type Alias</strong>
+    <pre class="mb-2 mt-1"><code>type Calculation = (a: number, b: number) => number;</code></pre>
+
+    <p class="mb-2">Now we can reuse it:</p>
+
+    <pre class="mb-2"><code>const calculateTotal: Calculation = (price, quantity) => &lbrace;
+    return price * quantity;
+&rbrace;;
+
+const calculateDiscount: Calculation = (price, discount) => &lbrace;
+    return price - discount;
+&rbrace;;</code></pre>
+
+    <p class="mb-2">
+      Notice that TypeScript automatically infers the parameter and return
+      types from <code>Calculation</code>.
+    </p>
+
+    <strong>Understanding the syntax:</strong>
+    <pre class="mb-2 mt-1"><code>type Calculation = (a: number, b: number) => number;</code></pre>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-sm align-middle mb-2">
+        <thead class="table-light">
+          <tr>
+            <th>Syntax</th>
+            <th>Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>(a: number, b: number)</code></td>
+            <td>Two parameters, both numbers.</td>
+          </tr>
+          <tr>
+            <td><code>=&gt;</code></td>
+            <td>Separates the parameter list from the return type.</td>
+          </tr>
+          <tr>
+            <td><code>number</code></td>
+            <td>Function return type.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="border rounded p-2">
+      <strong>Important:</strong>
+      <p class="mb-0 mt-1">
+        This is a function type definition, not a function implementation.
+        It describes the expected function signature. We still need to
+        provide the actual function implementation separately.
+      </p>
+    </div>
+  </section>
+
+  <!-- 7. Practical function example -->
+  <section class="mb-3">
+    <h6 class="fw-bold">7. Practical Example – Employee Salary Calculation</h6>
+
+    <strong>Step 1 – Define the Employee type:</strong>
+    <pre class="mb-2 mt-1"><code>type Employee = &lbrace;
+    id: number;
+    name: string;
+    salary: number;
+    workdays: number;
+&rbrace;;</code></pre>
+
+    <strong>Step 2 – Define an EmployeeList alias:</strong>
+    <pre class="mb-2 mt-1"><code>type EmployeeList = Employee[];</code></pre>
+
+    <strong>Step 3 – Create the employee list:</strong>
+    <pre class="mb-2 mt-1"><code>const employees: EmployeeList = [
+    &lbrace; name: "Raja", id: 1, salary: 5000, workdays: 5 &rbrace;,
+    &lbrace; name: "Rani", id: 2, salary: 5100, workdays: 2 &rbrace;,
+    &lbrace; name: "Ravi", id: 3, salary: 5090, workdays: 3 &rbrace;
+];</code></pre>
+
+    <strong>Step 4 – Calculate salaries using map():</strong>
+    <pre class="mb-2 mt-1"><code>let empSalaries = employees.map(e => &lbrace;
+    return e.salary * e.workdays;
+&rbrace;);
+
+console.log(empSalaries);</code></pre>
+
+    <strong>Output:</strong>
+    <pre class="mb-2"><code>[25000, 10200, 15270]</code></pre>
+
+    <strong>Step 5 – Create a reusable function type:</strong>
+    <pre class="mb-2 mt-1"><code>type SalaryCalculator = (a: number, b: number) => number;</code></pre>
+
+    <strong>Step 6 – Implement the function:</strong>
+    <pre class="mb-2 mt-1"><code>const salaryCalc: SalaryCalculator = (a, b) => &lbrace;
+    return a * b;
+&rbrace;;
+
+console.log(salaryCalc(10, 1000)); // 10000</code></pre>
+
+    <div class="alert alert-info py-2 px-3 mb-0">
+      <strong>What did we achieve?</strong>
+      <p class="mb-0 mt-1">
+        We reused object and array aliases to model employee data, and a
+        function alias to define a reusable calculation signature.
+        This is a common pattern in maintainable TypeScript applications.
+      </p>
+    </div>
+  </section>
+
+  <hr class="my-3">
+
+  <!-- 8. Union aliases -->
+  <section class="mb-3">
+    <h6 class="fw-bold">8. Type Aliases for Union Types</h6>
+
+    <p class="mb-2">
+      Type Aliases are particularly useful when working with union types.
+      We can give a reusable name to a combination of possible types.
+    </p>
+
+    <strong>8.1 Without a Type Alias</strong>
+    <p class="mb-2">
+      Imagine a product ID that can be either a number or a string.
+    </p>
+
+    <pre class="mb-2 mt-1"><code>let productId: number | string;
+
+productId = 101;       // Valid
+productId = "PROD101"; // Valid
+productId = true;      // Error</code></pre>
+
+    <strong>8.2 Using a Type Alias</strong>
+    <pre class="mb-2 mt-1"><code>type ProductId = number | string;
+
+let productId: ProductId = 101;
+
+let anotherProductId: ProductId = "PROD101";</code></pre>
+
+    <p class="mb-2">
+      Instead of repeating <code>number | string</code>, we create a
+      reusable <code>ProductId</code> type.
+    </p>
+  </section>
+
+  <!-- 9. Literal union aliases -->
+  <section class="mb-3">
+    <h6 class="fw-bold">9. Type Aliases for Literal Unions</h6>
+
+    <p class="mb-2">
+      This is particularly useful for predefined application states.
+    </p>
+
+    <strong>Example – Order status:</strong>
+    <pre class="mb-2 mt-1"><code>type OrderStatus =
+    "pending" | "processing" | "shipped" | "delivered";
+
+let orderStatus: OrderStatus = "pending";
+
+orderStatus = "shipped";   // Valid
+orderStatus = "cancelled"; // Error</code></pre>
+
+    <p class="mb-2">
+      The <code>OrderStatus</code> alias allows only the predefined values.
+    </p>
+
+    <strong>9.1 Reusing union aliases in functions</strong>
+    <pre class="mb-2 mt-1"><code>type PaymentStatus = "success" | "failed" | "pending";
+
+function processPayment(status: PaymentStatus): void &lbrace;
+    console.log("Payment status:", status);
+&rbrace;
+
+processPayment("success"); // Valid
+processPayment("failed");  // Valid</code></pre>
+
+    <p class="mb-2">
+      We can use the same alias in multiple variables, functions and
+      application components.
+    </p>
+  </section>
+
+  <!-- 10. Combining different object types -->
+  <section class="mb-3">
+    <h6 class="fw-bold">10. Combining Different Object Types with Union</h6>
+
+    <p class="mb-2">
+      A union alias can also combine different object types.
+    </p>
+
+    <pre class="mb-2 mt-1"><code>type Admin = &lbrace;
+    name: string;
+    permissions: string[];
+&rbrace;;
+
+type Customer = &lbrace;
+    name: string;
+    customerId: number;
+&rbrace;;
+
+type User = Admin | Customer;</code></pre>
+
+    <p class="mb-2">
+      A <code>User</code> can be either an <code>Admin</code> or a
+      <code>Customer</code>.
+    </p>
+
+    <strong>Example assignments:</strong>
+    <pre class="mb-2 mt-1"><code>const admin: User = &lbrace;
+    name: "John",
+    permissions: ["create", "delete"]
+&rbrace;;
+
+const customer: User = &lbrace;
+    name: "Raaja",
+    customerId: 101
+&rbrace;;</code></pre>
+
+    <strong>Checking the object type before accessing specific properties:</strong>
+    <pre class="mb-2 mt-1"><code>function displayUser(user: User): void &lbrace;
+    console.log(user.name);
+
+    if ("permissions" in user) &lbrace;
+        console.log(user.permissions);
+    &rbrace; else &lbrace;
+        console.log(user.customerId);
+    &rbrace;
+&rbrace;</code></pre>
+
+    <div class="border rounded p-2">
+      <strong>Important:</strong>
+      <p class="mb-0 mt-1">
+        When using a union of object types, we can directly access properties
+        common to both types. For properties specific to one type, we first
+        need to narrow the type. The <code>in</code> operator is one way to do this.
+      </p>
+    </div>
+  </section>
+
+  <hr class="my-3">
+
+  <!-- 11. Complete practical example -->
+  <section class="mb-3">
+    <h6 class="fw-bold">11. Practical Example – User Management</h6>
+
+    <p class="mb-2">
+      Let's combine primitive aliases, literal unions, object aliases and
+      function parameters in a single example.
+    </p>
+
+    <strong>Step 1 – Define reusable types:</strong>
+    <pre class="mb-2 mt-1"><code>type UserId = number | string;
+
+type UserRole = "admin" | "manager" | "employee";
+
+type AccountStatus = "active" | "inactive" | "blocked";</code></pre>
+
+    <strong>Step 2 – Define the User object:</strong>
+    <pre class="mb-2 mt-1"><code>type User = &lbrace;
+    id: UserId;
+    role: UserRole;
+    status: AccountStatus;
+&rbrace;;</code></pre>
+
+    <strong>Step 3 – Create a user:</strong>
+    <pre class="mb-2 mt-1"><code>let user: User = &lbrace;
+    id: 1,
+    role: "admin",
+    status: "active"
+&rbrace;;</code></pre>
+
+    <strong>Step 4 – Try updating values:</strong>
+    <pre class="mb-2 mt-1"><code>user.id = "USER101"; // Valid
+
+user.role = "manager"; // Valid
+
+user.status = "inactive"; // Valid
+
+// user.id = true;          // Error
+// user.status = "pending"; // Error</code></pre>
+
+    <strong>Step 5 – Reuse the type in a function:</strong>
+    <pre class="mb-2 mt-1"><code>function displayUserRole(userRole: UserRole): void &lbrace;
+    console.log(userRole);
+&rbrace;
+
+displayUserRole(user.role); // admin</code></pre>
+
+    <div class="alert alert-success py-2 px-3 mb-0">
+      <strong>Result:</strong>
+      We have created reusable types for IDs, roles, account statuses and
+      complete user objects. The same types can be reused across components,
+      services and functions.
+    </div>
+  </section>
+
+  <!-- 12. Summary -->
+  <section class="border rounded p-2">
+    <h6 class="fw-bold mb-2">12. Quick Summary – Type Aliases</h6>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-sm align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Type Alias</th>
+            <th>Example</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Primitive alias</td>
+            <td><code>type Id = number;</code></td>
+            <td>Give a custom name to a primitive type.</td>
+          </tr>
+          <tr>
+            <td>Object alias</td>
+            <td><code>type Employee = &lbrace; ... &rbrace;;</code></td>
+            <td>Define a reusable object structure.</td>
+          </tr>
+          <tr>
+            <td>Optional property</td>
+            <td><code>email?: string;</code></td>
+            <td>Make an object property optional.</td>
+          </tr>
+          <tr>
+            <td>Readonly property</td>
+            <td><code>readonly id: number;</code></td>
+            <td>Prevent reassignment through TypeScript.</td>
+          </tr>
+          <tr>
+            <td>Array alias</td>
+            <td><code>type Ids = number[];</code></td>
+            <td>Give a reusable name to an array type.</td>
+          </tr>
+          <tr>
+            <td>Function alias</td>
+            <td><code>type Calc = (a: number) =&gt; number;</code></td>
+            <td>Define a reusable function signature.</td>
+          </tr>
+          <tr>
+            <td>Union alias</td>
+            <td><code>type Id = number | string;</code></td>
+            <td>Represent multiple possible types.</td>
+          </tr>
+          <tr>
+            <td>Literal union alias</td>
+            <td><code>type Status = "active" | "inactive";</code></td>
+            <td>Restrict values to predefined options.</td>
+          </tr>
+          <tr>
+            <td>Object union alias</td>
+            <td><code>type User = Admin | Customer;</code></td>
+            <td>Represent one of multiple object structures.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+  </div>

@@ -1,0 +1,2607 @@
+<div class="container mt-3">
+  <p routerLink="/typescript">
+    <a class="pe-auto text-secondary text-decoration-none"><-Back </a>
+  </p>
+  <h4>Everyday TypeScript Types</h4>
+  <div class="container-fluid px-0">
+    <!-- 1. Type Annotations -->
+    <section class="mb-3">
+      <h6 class="fw-bold">1. What are Type Annotations?</h6>
+
+      <p class="mb-2">
+        An annotation is additional information that we provide to something.
+      </p>
+
+      <p class="mb-2">
+        In TypeScript, a <strong>type annotation</strong> is additional
+        information that we explicitly provide to specify what type of value a
+        variable, function parameter or function return value should have.
+      </p>
+
+      <strong>JavaScript-style declaration:</strong>
+      <pre class="mb-2 mt-1"><code>let age = 30;</code></pre>
+
+      <p class="mb-2">
+        Here, we declare a variable and assign a value. We haven't explicitly
+        specified its type.
+      </p>
+
+      <strong>TypeScript with an explicit annotation:</strong>
+      <pre class="mb-2 mt-1"><code>let age: number = 30;</code></pre>
+
+      <p class="mb-2">Notice the difference:</p>
+
+      <div class="border rounded p-2 mb-2">
+        <code>age: number</code>
+        <p class="mb-0 mt-1">
+          We explicitly tell TypeScript that <code>age</code> should contain a
+          number. This additional type information is called a type annotation.
+        </p>
+      </div>
+
+      <strong>Understanding the syntax:</strong>
+      <pre class="mb-2 mt-1"><code>let variableName: type = value;</code></pre>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle mb-2">
+          <thead class="table-light">
+            <tr>
+              <th>Part</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>let</code></td>
+              <td>Declares a variable.</td>
+            </tr>
+            <tr>
+              <td><code>variableName</code></td>
+              <td>Variable name.</td>
+            </tr>
+            <tr>
+              <td><code>:</code></td>
+              <td>Introduces a type annotation.</td>
+            </tr>
+            <tr>
+              <td><code>type</code></td>
+              <td>Expected data type.</td>
+            </tr>
+            <tr>
+              <td><code>value</code></td>
+              <td>Initial value assigned to the variable.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="mb-0">
+        The colon (<code>:</code>) is important. It tells TypeScript that we're
+        specifying a type.
+      </p>
+    </section>
+
+    <!-- 2. Incorrect Assignment -->
+    <section class="mb-3">
+      <h6 class="fw-bold">
+        2. What happens when we assign an incorrect value?
+      </h6>
+
+      <pre class="mb-2"><code>let age: number = 30;
+
+age = 40;       // Valid
+age = "forty";  // TypeScript error
+age = true;     // TypeScript error</code></pre>
+
+      <strong>Why?</strong>
+      <p class="mb-0">
+        Because we've explicitly told TypeScript that <code>age</code> should be
+        a number. Assigning a string or boolean violates that type.
+      </p>
+    </section>
+
+    <!-- 3. Declaration without Initial Value -->
+    <section class="mb-3">
+      <h6 class="fw-bold">
+        3. Can we declare a variable without assigning an initial value?
+      </h6>
+
+      <p class="mb-2">Yes!</p>
+
+      <pre class="mb-2"><code>let username: string;
+
+username = "John"; // Valid
+
+username = 100;    // Error</code></pre>
+
+      <p class="mb-0">
+        We explicitly declare the variable's type first and assign its value
+        later. The assigned value must still match the declared type.
+      </p>
+    </section>
+
+    <!-- 4. Real World Examples -->
+    <section class="mb-3">
+      <h6 class="fw-bold">4. Explicitly declaring variable types</h6>
+
+      <p class="mb-2">
+        Let's understand how we use explicit annotations in actual application
+        development.
+      </p>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="border rounded p-2 h-100">
+            <strong>Example 1 – Employee information</strong>
+            <pre class="mb-0 mt-2"><code>let employeeName: string = "John";
+let employeeAge: number = 30;
+let employeeSalary: number = 50000;
+let isEmployeeActive: boolean = true;</code></pre>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="border rounded p-2 h-100">
+            <strong>Example 2 – Application configuration</strong>
+            <pre class="mb-0 mt-2"><code>let applicationName: string =
+    "Employee Management";
+
+let maxLoginAttempts: number = 3;
+
+let enableNotifications: boolean = true;</code></pre>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="border rounded p-2">
+            <strong>Example 3 – Assigning values later</strong>
+            <pre class="mb-0 mt-2"><code>let selectedUser: string;
+
+selectedUser = "David";
+
+// selectedUser = 100; // Error</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <p class="small text-muted mt-2 mb-0">
+        Explicit annotations make our expectations clear and help TypeScript
+        validate assignments.
+      </p>
+    </section>
+
+    <hr class="my-3" />
+
+    <!-- 5. Type Inference -->
+    <section class="mb-3">
+      <h6 class="fw-bold">5. What is Type Inference?</h6>
+
+      <p class="mb-2">Consider an explicitly annotated variable:</p>
+
+      <pre class="mb-2"><code>let age: number = 30;</code></pre>
+
+      <p class="mb-2">
+        Here, we explicitly told TypeScript that <code>age</code> must be a
+        number. But what happens when we don't specify the type?
+      </p>
+
+      <pre class="mb-2"><code>let age = 30;</code></pre>
+
+      <p class="mb-2">
+        We haven't written <code>: number</code>. Still, TypeScript understands
+        that <code>age</code> is a number.
+      </p>
+
+      <strong>How does TypeScript know this?</strong>
+      <p class="mb-2">
+        It examines the initial value assigned to the variable and determines
+        its type automatically. This process is called
+        <strong>Type Inference</strong>.
+      </p>
+
+      <div class="border rounded p-2 mb-2">
+        <strong>Definition:</strong>
+        <p class="mb-0 mt-1">
+          Type inference means TypeScript automatically determines the type of a
+          variable, expression or function return value based on the available
+          information, without requiring us to explicitly specify the type.
+        </p>
+      </div>
+
+      <strong>Let's compare:</strong>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="border rounded p-2 h-100">
+            <strong>Explicit type annotation</strong>
+            <pre class="mb-2 mt-2"><code>let age: number = 30;</code></pre>
+            <span class="badge bg-primary">Developer specifies the type</span>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="border rounded p-2 h-100">
+            <strong>Type inference</strong>
+            <pre class="mb-2 mt-2"><code>let age = 30;</code></pre>
+            <span class="badge bg-success">TypeScript determines the type</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Variable Inference Examples -->
+    <section class="mb-3">
+      <h6 class="fw-bold">
+        6. How does TypeScript automatically determine types?
+      </h6>
+
+      <strong>Example 1 – Number</strong>
+      <pre class="mb-2 mt-1"><code>let age = 30;</code></pre>
+
+      <p class="mb-2">
+        TypeScript examines the initial value <code>30</code> and infers the
+        type as <code>number</code>.
+      </p>
+
+      <pre class="mb-2"><code>// Conceptually, TypeScript understands:
+let age: number = 30;
+
+age = 40;      // Valid
+age = "forty"; // Error
+age = true;    // Error</code></pre>
+
+      <strong>Example 2 – String</strong>
+      <pre class="mb-2 mt-1"><code>let username = "John";
+
+// TypeScript infers string
+
+username = "David"; // Valid
+username = 100;     // Error</code></pre>
+
+      <strong>Example 3 – Boolean</strong>
+      <pre class="mb-2 mt-1"><code>let isActive = true;
+
+// TypeScript infers boolean
+
+isActive = false; // Valid
+isActive = "yes"; // Error</code></pre>
+
+      <div class="alert alert-info py-2 px-3 mb-0">
+        <strong>Notice something important:</strong>
+        Even though we didn't explicitly declare any types, TypeScript still
+        checks our assignments. That's the main benefit of type inference.
+      </div>
+    </section>
+
+    <!-- 7. Inference vs Annotation -->
+    <section class="mb-3">
+      <h6 class="fw-bold">7. Inference vs Annotation</h6>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="border rounded p-2 h-100">
+            <strong>Type annotation</strong>
+            <pre
+              class="mb-0 mt-2"
+            ><code>let salary: number = 50000;</code></pre>
+            <p class="small text-muted mb-0 mt-2">
+              The developer explicitly specifies the type.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="border rounded p-2 h-100">
+            <strong>Type inference</strong>
+            <pre class="mb-0 mt-2"><code>let price = 1000;</code></pre>
+            <p class="small text-muted mb-0 mt-2">
+              TypeScript automatically determines the type.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-2 mb-2">
+        Both variables are type-safe. Type annotations and type inference can
+        also work together in the same application.
+      </p>
+
+      <strong>Example – Function parameters and return type:</strong>
+      <pre
+        class="mb-2"
+      ><code>function calculateTotal(price: number, quantity: number) &lbrace;
+    return price * quantity;
+&rbrace;</code></pre>
+
+      <ul class="mb-0">
+        <li><code>price: number</code> – Explicit type annotation.</li>
+        <li><code>quantity: number</code> – Explicit type annotation.</li>
+        <li>
+          <code>return</code> type – Inferred automatically as
+          <code>number</code>.
+        </li>
+      </ul>
+    </section>
+
+    <hr class="my-3" />
+
+    <!-- 8. Variable Array Object -->
+    <section class="mb-3">
+      <h6 class="fw-bold">8. Inference with Variables, Arrays and Objects</h6>
+
+      <p class="mb-2">There are three important areas:</p>
+      <ol class="mb-2">
+        <li>Variable inference.</li>
+        <li>Array inference.</li>
+        <li>Object inference.</li>
+      </ol>
+    </section>
+
+    <!-- 8.1 Variable Inference -->
+    <section class="mb-3">
+      <h6 class="fw-bold">8.1 Type inference with variables</h6>
+
+      <pre class="mb-2"><code>let age = 30;
+let username = "John";
+let isActive = true;</code></pre>
+
+      <p class="mb-2">We haven't explicitly specified any types.</p>
+
+      <strong>TypeScript automatically infers:</strong>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Variable</th>
+              <th>Inferred type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>age</code></td>
+              <td><code>number</code></td>
+            </tr>
+            <tr>
+              <td><code>username</code></td>
+              <td><code>string</code></td>
+            </tr>
+            <tr>
+              <td><code>isActive</code></td>
+              <td><code>boolean</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8.2 Array Inference -->
+    <section class="mb-3">
+      <h6 class="fw-bold">8.2 Type inference with arrays</h6>
+
+      <pre class="mb-2"><code>let numbers = [10, 20, 30];</code></pre>
+
+      <p class="mb-2">
+        Without explicitly declaring a type, TypeScript examines the array
+        elements and infers the array type as <code>number[]</code>.
+      </p>
+
+      <p class="mb-2">That means the array expects numeric elements.</p>
+
+      <strong>Example 1 – Number array</strong>
+      <pre class="mb-2 mt-1"><code>let numbers = [10, 20, 30];
+
+numbers.push(40);      // Valid
+numbers.push(50);      // Valid
+
+numbers.push("Hello"); // Error</code></pre>
+
+      <strong>Example 2 – String array</strong>
+      <pre class="mb-2 mt-1"><code>let names = ["John", "David", "Peter"];
+
+names.push("Sam"); // Valid
+names.push(100);   // Error</code></pre>
+
+      <p class="small text-muted mb-2">
+        TypeScript infers <code>string[]</code>.
+      </p>
+
+      <strong>Example 3 – Boolean array</strong>
+      <pre class="mb-2 mt-1"><code>let statuses = [true, false, true];
+
+statuses.push(false); // Valid
+statuses.push("yes"); // Error</code></pre>
+
+      <p class="small text-muted mb-2">
+        TypeScript infers <code>boolean[]</code>.
+      </p>
+
+      <strong>What about mixed-type arrays?</strong>
+
+      <pre
+        class="mb-2 mt-1"
+      ><code>let values = [10, "John", 20, "David"];</code></pre>
+
+      <p class="mb-2">
+        TypeScript can infer an array whose elements are a union of
+        <code>number</code> and <code>string</code>.
+      </p>
+
+      <strong>Conceptually:</strong>
+      <pre class="mb-2"><code>let values: (number | string)[];</code></pre>
+
+      <strong>Therefore:</strong>
+      <pre class="mb-2"><code>values.push(100);     // Valid
+values.push("Peter"); // Valid
+values.push(true);    // Error</code></pre>
+
+      <div class="border rounded p-2">
+        <strong>Remember:</strong>
+        <p class="mb-0 mt-1">
+          <code>number[]</code> means an array of numbers.
+          <code>string[]</code> means an array of strings.
+          <code>(number | string)[]</code> means an array that accepts numbers
+          or strings.
+        </p>
+      </div>
+    </section>
+
+    <!-- 8.3 Object Inference -->
+    <section class="mb-3">
+      <h6 class="fw-bold">8.3 Type inference with objects</h6>
+
+      <pre class="mb-2"><code>let employee = &lbrace;
+    id: 101,
+    name: "John",
+    salary: 50000,
+    isActive: true
+&rbrace;;</code></pre>
+
+      <p class="mb-2">
+        We haven't declared any interface or type. Still, TypeScript understands
+        the structure of the object.
+      </p>
+
+      <strong>Conceptually, it infers:</strong>
+      <pre class="mb-2"><code>&lbrace;
+    id: number;
+    name: string;
+    salary: number;
+    isActive: boolean;
+&rbrace;</code></pre>
+
+      <p class="mb-0">
+        This is called <strong>object type inference</strong>. TypeScript
+        identifies both the property names and their types.
+      </p>
+    </section>
+
+    <!-- Object Examples -->
+    <section class="mb-3">
+      <h6 class="fw-bold">Example 1 – Accessing object properties</h6>
+
+      <pre class="mb-2"><code>let employee = &lbrace;
+    id: 101,
+    name: "John",
+    salary: 50000
+&rbrace;;
+
+console.log(employee.name);   // Valid
+console.log(employee.salary); // Valid
+
+console.log(employee.age);    // Error</code></pre>
+
+      <strong>Why?</strong>
+      <p class="mb-0">
+        TypeScript inferred that the object contains <code>id</code>,
+        <code>name</code> and <code>salary</code>. It doesn't find an
+        <code>age</code> property in the inferred object structure.
+      </p>
+    </section>
+
+    <section class="mb-3">
+      <h6 class="fw-bold">Example 2 – Updating object properties</h6>
+
+      <pre class="mb-2"><code>let employee = &lbrace;
+    id: 101,
+    name: "John",
+    salary: 50000
+&rbrace;;
+
+employee.name = "David"; // Valid
+employee.salary = 60000; // Valid
+
+employee.name = 100;     // Error</code></pre>
+
+      <p class="mb-0">
+        TypeScript remembers the inferred type of each property. Assigning a
+        value of a different type produces an error.
+      </p>
+    </section>
+
+    <section class="mb-3">
+      <h6 class="fw-bold">Example 3 – Nested objects</h6>
+
+      <p class="mb-2">Type inference also works with nested objects.</p>
+
+      <pre class="mb-2"><code>let employee = &lbrace;
+    id: 101,
+    name: "John",
+
+    address: &lbrace;
+        city: "Chennai",
+        pincode: 600001
+    &rbrace;
+&rbrace;;</code></pre>
+
+      <strong>Conceptually, TypeScript infers:</strong>
+      <pre class="mb-2"><code>&lbrace;
+    id: number;
+    name: string;
+    address: &lbrace;
+        city: string;
+        pincode: number;
+    &rbrace;;
+&rbrace;</code></pre>
+
+      <strong>We can access nested properties:</strong>
+      <pre class="mb-0"><code>console.log(employee.address.city);
+console.log(employee.address.pincode);</code></pre>
+
+      <p class="small text-muted mb-0 mt-2">
+        TypeScript understands the respective types of the nested properties
+        too.
+      </p>
+    </section>
+
+    <section class="mb-3">
+      <h6 class="fw-bold">Example 4 – Objects containing arrays</h6>
+
+      <pre class="mb-2"><code>let department = &lbrace;
+    name: "Engineering",
+    employees: ["John", "David", "Peter"],
+    employeeCount: 3
+&rbrace;;</code></pre>
+
+      <strong>TypeScript infers:</strong>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Property</th>
+              <th>Inferred type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>name</code></td>
+              <td><code>string</code></td>
+            </tr>
+            <tr>
+              <td><code>employees</code></td>
+              <td><code>string[]</code></td>
+            </tr>
+            <tr>
+              <td><code>employeeCount</code></td>
+              <td><code>number</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="my-3" />
+
+    <!-- 9. Function Return Type Inference -->
+    <section class="mb-3">
+      <h6 class="fw-bold">9. Function Return Type Inference</h6>
+
+      <pre
+        class="mb-2"
+      ><code>function calculateTotal(price: number, quantity: number) &lbrace;
+    return price * quantity;
+&rbrace;</code></pre>
+
+      <p class="mb-2">Notice something? We specified the parameter types:</p>
+
+      <ul class="mb-2">
+        <li><code>price: number</code></li>
+        <li><code>quantity: number</code></li>
+      </ul>
+
+      <p class="mb-2">
+        But we didn't specify the return type. Still, TypeScript understands
+        that the function returns a number.
+      </p>
+
+      <strong>Why?</strong>
+      <p class="mb-2">TypeScript examines the return expression:</p>
+
+      <pre class="mb-2"><code>return price * quantity;</code></pre>
+
+      <p class="mb-2">
+        Both operands are numbers, and multiplying two numbers produces a
+        number. Therefore, TypeScript infers the return type as
+        <code>number</code>.
+      </p>
+
+      <strong
+        >Conceptually, TypeScript understands the function like this:</strong
+      >
+      <pre class="mb-2"><code>function calculateTotal(
+    price: number,
+    quantity: number
+): number &lbrace;
+    return price * quantity;
+&rbrace;</code></pre>
+    </section>
+
+    <!-- Multiple Return Statements -->
+    <section class="mb-3">
+      <h6 class="fw-bold">
+        10. What if a function has multiple return statements?
+      </h6>
+
+      <p class="mb-2">Consider:</p>
+
+      <pre class="mb-2"><code>function getResult(isSuccessful: boolean) &lbrace;
+    if (isSuccessful) &lbrace;
+        return "Success";
+    &rbrace; else &lbrace;
+        return 100;
+    &rbrace;
+&rbrace;</code></pre>
+
+      <strong>What is the return type?</strong>
+
+      <p class="mb-2">The function can return either:</p>
+
+      <ul class="mb-2">
+        <li>A string (<code>"Success"</code>).</li>
+        <li>A number (<code>100</code>).</li>
+      </ul>
+
+      <p class="mb-2">Therefore, TypeScript infers the return type as:</p>
+
+      <pre class="mb-2"><code>string | number</code></pre>
+
+      <div class="border rounded p-2">
+        <strong>Key concept – Union return type</strong>
+        <p class="mb-0 mt-1">
+          When a function can return values of different types, TypeScript can
+          infer a union type representing those possibilities.
+        </p>
+      </div>
+    </section>
+
+    <!-- Void -->
+    <section class="mb-3">
+      <h6 class="fw-bold">11. What if a function doesn't return anything?</h6>
+
+      <p class="mb-2">Consider:</p>
+
+      <pre class="mb-2"><code>function displayMessage(message: string) &lbrace;
+    console.log(message);
+&rbrace;</code></pre>
+
+      <p class="mb-2">Does this function return a meaningful value? No.</p>
+
+      <p class="mb-2">
+        Therefore, TypeScript infers the return type as <code>void</code>.
+      </p>
+
+      <strong>Another example:</strong>
+      <pre class="mb-2 mt-1"><code>function updateStatus() &lbrace;
+    console.log("Status updated");
+&rbrace;
+
+// Inferred return type: void</code></pre>
+
+      <div class="border rounded p-2 mb-2">
+        <strong>Remember:</strong>
+        <ul class="mb-0 mt-1">
+          <li>
+            <code>void</code> indicates that callers should not expect a
+            meaningful return value from the function.
+          </li>
+          <li>
+            It is different from explicitly declaring a function return type as
+            <code>undefined</code>.
+          </li>
+        </ul>
+      </div>
+
+      <strong>Understanding the difference:</strong>
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="border rounded p-2 h-100">
+            <strong>void return type</strong>
+            <pre class="mb-0 mt-2"><code>function logMessage(): void &lbrace;
+    console.log("Hello");
+&rbrace;</code></pre>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="border rounded p-2 h-100">
+            <strong>undefined return type</strong>
+            <pre class="mb-0 mt-2"><code>function getValue(): undefined &lbrace;
+    return undefined;
+&rbrace;</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explicit vs Inferred Return -->
+    <section class="mb-3">
+      <h6 class="fw-bold">12. Explicit return type vs Inferred return type</h6>
+
+      <div class="row g-2">
+        <div class="col-md-6">
+          <div class="border rounded p-2 h-100">
+            <strong>Method 1 – Inferred return type</strong>
+            <pre class="mb-2 mt-2"><code>function calculateTotal(
+    price: number,
+    quantity: number
+) &lbrace;
+    return price * quantity;
+&rbrace;</code></pre>
+            <p class="small text-muted mb-0">
+              TypeScript automatically determines the return type as
+              <code>number</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="border rounded p-2 h-100">
+            <strong>Method 2 – Explicit return type</strong>
+            <pre class="mb-2 mt-2"><code>function calculateTotal(
+    price: number,
+    quantity: number
+): number &lbrace;
+    return price * quantity;
+&rbrace;</code></pre>
+            <p class="small text-muted mb-0">
+              Here, we explicitly specify that the function must return a
+              <code>number</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-success py-2 px-3 mt-2 mb-0">
+        <strong>Both approaches are valid.</strong>
+        TypeScript can infer return types automatically, while explicit return
+        annotations make the expected return type clear and help catch mistakes.
+      </div>
+    </section>
+    <div class="container-fluid px-0">
+      <h5 class="mb-3">When to Use Type Inference vs Explicit Annotations?</h5>
+
+      <p class="mb-3">
+        TypeScript supports both automatic type inference and explicit type
+        annotations. The important thing is knowing when to use each approach to
+        keep our code readable, maintainable and type-safe.
+      </p>
+
+      <!-- 1. Type Inference -->
+      <section class="mb-3">
+        <h6 class="fw-bold">1. Use Type Inference When the Type Is Obvious</h6>
+
+        <p class="mb-2">
+          When we initialize a variable with an obvious value, TypeScript can
+          automatically determine its type. There is no need to write the type
+          again.
+        </p>
+
+        <strong>Example 1 – Primitive variables</strong>
+        <pre class="mb-2 mt-1"><code>let userName = "Kesava"; // string
+let age = 30;            // number
+let isActive = true;     // boolean</code></pre>
+
+        <strong>Example 2 – Arrays</strong>
+        <pre
+          class="mb-2 mt-1"
+        ><code>const technologies = ["Angular", "React", "Node.js"];
+
+// Inferred type: string[]</code></pre>
+
+        <strong>Example 3 – Objects</strong>
+        <pre class="mb-2 mt-1"><code>const user = &lbrace;
+    name: "Kesava",
+    age: 30
+&rbrace;;
+
+// Inferred type:
+// &lbrace;
+//     name: string;
+//     age: number;
+// &rbrace;</code></pre>
+
+        <div class="border rounded p-2">
+          <strong>No need to write redundant annotations:</strong>
+          <pre class="mb-0 mt-2"><code>let userName: string = "Kesava";
+let age: number = 30;
+let isActive: boolean = true;</code></pre>
+          <p class="small text-muted mt-2 mb-0">
+            These annotations are unnecessary because TypeScript can already
+            determine the types from the initial values.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Explicit Annotations -->
+      <section class="mb-3">
+        <h6 class="fw-bold">
+          2. Use Explicit Annotations When the Type Is Not Obvious
+        </h6>
+
+        <p class="mb-2">
+          Sometimes TypeScript doesn't have enough information to determine the
+          intended type. In these situations, explicit annotations are useful.
+        </p>
+
+        <strong>Example 1 – Empty arrays</strong>
+        <pre class="mb-2 mt-1"><code>const users: string[] = [];
+
+users.push("Kesava");
+users.push("John");</code></pre>
+
+        <p class="mb-2">
+          An empty array doesn't provide any elements from which TypeScript can
+          reliably determine the intended element type. By explicitly declaring
+          <code>string[]</code>, we communicate that this array is intended to
+          contain strings.
+        </p>
+
+        <strong>Example 2 – Function parameters</strong>
+        <pre
+          class="mb-2 mt-1"
+        ><code>function calculateTotal(price: number, quantity: number) &lbrace;
+    return price * quantity;
+&rbrace;</code></pre>
+
+        <p class="mb-2">
+          Function parameters generally need explicit types because TypeScript
+          cannot infer their types from a function call that might happen later.
+        </p>
+
+        <p class="mb-2">
+          Here, we explicitly specify the parameter types, while TypeScript
+          automatically infers the return type as <code>number</code>.
+        </p>
+
+        <strong>Example 3 – Reusable object structures</strong>
+        <pre class="mb-2 mt-1"><code>interface User &lbrace;
+    id: number;
+    name: string;
+    email: string;
+&rbrace;
+
+const user: User = &lbrace;
+    id: 1,
+    name: "Kesava",
+    email: "kesava@example.com"
+&rbrace;;</code></pre>
+
+        <p class="mb-2">
+          By defining an interface, we establish a reusable structure for user
+          objects. TypeScript checks whether the object follows that structure.
+        </p>
+
+        <div class="border rounded p-2">
+          <strong>Why is this useful?</strong>
+          <p class="mb-0 mt-1">
+            Interfaces are particularly useful when working with reusable
+            models, API data structures and application-wide object contracts.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. Comparison -->
+      <section class="mb-3">
+        <h6 class="fw-bold">
+          3. Inference vs Explicit Annotations – Comparison
+        </h6>
+
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Situation</th>
+                <th>Recommended approach</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Obvious primitive value</td>
+                <td>Inference</td>
+                <td><code>let age = 30;</code></td>
+              </tr>
+              <tr>
+                <td>Initialized array</td>
+                <td>Inference</td>
+                <td><code>let names = ["John"];</code></td>
+              </tr>
+              <tr>
+                <td>Initialized object</td>
+                <td>Inference</td>
+                <td>
+                  <code>const user = &lbrace; name: "John" &rbrace;;</code>
+                </td>
+              </tr>
+              <tr>
+                <td>Empty array</td>
+                <td>Explicit annotation</td>
+                <td><code>const users: string[] = [];</code></td>
+              </tr>
+              <tr>
+                <td>Function parameters</td>
+                <td>Explicit annotation</td>
+                <td><code>function greet(name: string)</code></td>
+              </tr>
+              <tr>
+                <td>Reusable object structure</td>
+                <td>Interface or type</td>
+                <td><code>const user: User = ...;</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. Practical Rule -->
+      <section class="border rounded p-2">
+        <h6 class="fw-bold mb-2">4. Practical Rule to Remember</h6>
+
+        <div class="row g-2">
+          <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+              <span class="badge bg-success mb-2">Use inference</span>
+              <p class="mb-0">
+                When TypeScript already has enough information to determine the
+                correct type clearly.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+              <span class="badge bg-primary mb-2">Use annotations</span>
+              <p class="mb-0">
+                When we need to communicate the intended type explicitly or
+                establish a reusable type contract.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-info py-2 px-3 mt-2 mb-0">
+          <strong>Golden rule:</strong>
+          Don't add type annotations everywhere just for the sake of writing
+          TypeScript. Let TypeScript infer obvious types and provide explicit
+          annotations where they improve clarity, safety or maintainability.
+        </div>
+      </section>
+    </div>
+    <!-- Summary -->
+    <section class="border rounded p-2">
+      <h6 class="fw-bold mb-2">13. What have we learned?</h6>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Concept</th>
+              <th>Key understanding</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Type annotation</td>
+              <td>Developer explicitly specifies a type.</td>
+            </tr>
+            <tr>
+              <td>Type inference</td>
+              <td>TypeScript determines types automatically.</td>
+            </tr>
+            <tr>
+              <td>Variable inference</td>
+              <td>Types are inferred from initial values.</td>
+            </tr>
+            <tr>
+              <td>Array inference</td>
+              <td>Element types determine the array type.</td>
+            </tr>
+            <tr>
+              <td>Object inference</td>
+              <td>Property names and values determine the object structure.</td>
+            </tr>
+            <tr>
+              <td>Function return inference</td>
+              <td>Return expressions determine the function's return type.</td>
+            </tr>
+            <tr>
+              <td>Union return type</td>
+              <td>Multiple possible return types can form a union.</td>
+            </tr>
+            <tr>
+              <td><code>void</code></td>
+              <td>Function does not provide a meaningful return value.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <hr />
+    <div class="container-fluid px-0">
+      <h5 class="mb-3">Contextual Typing, Type Widening & Literal Types</h5>
+
+      <!-- 1. Contextual Typing -->
+      <section class="mb-3">
+        <h6 class="fw-bold">
+          1. Contextual Type Inference (Contextual Typing)
+        </h6>
+
+        <p class="mb-2">
+          Contextual typing means TypeScript automatically determines the type
+          of an expression based on the expected type provided by its
+          surrounding context.
+        </p>
+
+        <strong>Example:</strong>
+        <pre
+          class="mb-2 mt-1"
+        ><code>const greet: (name: string) =&gt; void = name =&gt; &lbrace;
+    console.log(name);
+&rbrace;;</code></pre>
+
+        <p class="mb-2">
+          Notice that we haven't explicitly specified the type of the
+          <code>name</code> parameter inside the arrow function.
+        </p>
+
+        <strong>How does TypeScript know its type?</strong>
+        <ol class="mb-2">
+          <li>
+            The variable <code>greet</code> has an explicitly declared function
+            type.
+          </li>
+          <li>
+            That function type expects one parameter of type
+            <code>string</code>.
+          </li>
+          <li>
+            TypeScript uses this expected function type to infer the callback
+            parameter <code>name</code> as <code>string</code>.
+          </li>
+        </ol>
+
+        <strong>Conceptually, TypeScript understands:</strong>
+        <pre
+          class="mb-2"
+        ><code>const greet: (name: string) =&gt; void = (name: string) =&gt; &lbrace;
+    console.log(name);
+&rbrace;;</code></pre>
+
+        <div class="border rounded p-2">
+          <strong>Another practical example:</strong>
+          <pre class="mb-2 mt-2"><code>const numbers: number[] = [10, 20, 30];
+
+numbers.forEach(value =&gt; &lbrace;
+    console.log(value);
+&rbrace;);</code></pre>
+
+          <p class="mb-0">
+            TypeScript knows that <code>forEach()</code> expects a callback
+            whose value parameter represents an array element. Since
+            <code>numbers</code> is a <code>number[]</code>, it infers
+            <code>value</code> as <code>number</code>.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Type Widening -->
+      <section class="mb-3">
+        <h6 class="fw-bold">2. Type Widening</h6>
+
+        <p class="mb-2">
+          Type widening is the process by which TypeScript converts a specific
+          literal type into a broader type when determining the appropriate type
+          for a value.
+        </p>
+
+        <strong>Consider this example:</strong>
+        <pre class="mb-2 mt-1"><code>let age = 30;
+
+age = 40; // Valid
+age = 50; // Valid
+age = 60; // Valid</code></pre>
+
+        <p class="mb-2">
+          Why can we assign different numbers even though the initial value is
+          <code>30</code>?
+        </p>
+
+        <p class="mb-2">
+          Because TypeScript generally widens the initial numeric literal type
+          <code>30</code> into the broader type <code>number</code> for this
+          mutable variable.
+        </p>
+
+        <strong>Example A – Number</strong>
+        <pre class="mb-2 mt-1"><code>let price = 100;
+
+// Inferred type: number
+
+price = 200;  // Valid
+price = 500;  // Valid
+price = "500"; // Error</code></pre>
+
+        <div class="border rounded p-2">
+          <strong>Remember:</strong>
+          <p class="mb-0 mt-1">
+            TypeScript does not restrict <code>price</code> to the exact value
+            <code>100</code>. It widens the type to <code>number</code>,
+            allowing other numeric values.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. Let vs Const -->
+      <section class="mb-3">
+        <h6 class="fw-bold">3. Type Widening – let vs const</h6>
+
+        <p class="mb-2">
+          One important factor that influences type widening is whether we
+          declare a variable using <code>let</code> or <code>const</code>.
+        </p>
+
+        <div class="row g-2">
+          <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+              <strong>A. Using let</strong>
+              <pre class="mb-2 mt-2"><code>let status = "active";</code></pre>
+              <p class="mb-2">Inferred type:</p>
+              <span class="badge bg-primary">string</span>
+              <p class="small text-muted mt-2 mb-0">
+                Because <code>let</code> allows reassignment, TypeScript
+                generally widens the string literal <code>"active"</code> to
+                <code>string</code>.
+              </p>
+              <pre class="mb-0 mt-2"><code>status = "inactive"; // Valid
+status = "pending";  // Valid
+status = 100;        // Error</code></pre>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+              <strong>B. Using const</strong>
+              <pre class="mb-2 mt-2"><code>const status = "active";</code></pre>
+              <p class="mb-2">Inferred type:</p>
+              <span class="badge bg-success">"active"</span>
+              <p class="small text-muted mt-2 mb-0">
+                Because <code>const</code> cannot be reassigned, TypeScript can
+                preserve the specific string literal type <code>"active"</code>.
+              </p>
+              <pre class="mb-0 mt-2"><code>// status = "inactive"; // Error
+// status = "pending";  // Error
+// status = 100;        // Error</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-info py-2 px-3 mt-2 mb-0">
+          <strong>Key difference:</strong>
+          <code>let</code> generally infers a broader type such as
+          <code>string</code> or <code>number</code>, whereas <code>const</code>
+          can preserve the exact literal type.
+        </div>
+      </section>
+
+      <!-- 4. Literal vs General Types -->
+      <section class="mb-3">
+        <h6 class="fw-bold">4. Literal Types vs General Types</h6>
+
+        <p class="mb-2">
+          A general type allows a range of values, whereas a literal type
+          represents one specific value.
+        </p>
+
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm align-middle mb-2">
+            <thead class="table-light">
+              <tr>
+                <th>Concept</th>
+                <th>Example</th>
+                <th>Allowed values</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>General string</td>
+                <td><code>string</code></td>
+                <td>Any string.</td>
+              </tr>
+              <tr>
+                <td>String literal</td>
+                <td><code>"admin"</code></td>
+                <td>Only <code>"admin"</code>.</td>
+              </tr>
+              <tr>
+                <td>General number</td>
+                <td><code>number</code></td>
+                <td>Any number.</td>
+              </tr>
+              <tr>
+                <td>Numeric literal</td>
+                <td><code>200</code></td>
+                <td>Only <code>200</code>.</td>
+              </tr>
+              <tr>
+                <td>General boolean</td>
+                <td><code>boolean</code></td>
+                <td><code>true</code> or <code>false</code>.</td>
+              </tr>
+              <tr>
+                <td>Boolean literal</td>
+                <td><code>true</code></td>
+                <td>Only <code>true</code>.</td>
+              </tr>
+              <tr>
+                <td>Literal union</td>
+                <td><code>"pending" | "done"</code></td>
+                <td>Either <code>"pending"</code> or <code>"done"</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. Practical Literal Types -->
+      <section class="mb-3">
+        <h6 class="fw-bold">5. Practical example – Literal Types</h6>
+
+        <p class="mb-2">
+          Literal types are useful when a variable should accept only a
+          predefined set of values.
+        </p>
+
+        <strong>Example A – User role</strong>
+        <pre class="mb-2 mt-1"><code>let userRole: "admin" | "user" | "guest";
+
+userRole = "admin"; // Valid
+userRole = "user";  // Valid
+userRole = "guest"; // Valid
+
+userRole = "manager"; // Error</code></pre>
+
+        <strong>Example B – Order status</strong>
+        <pre class="mb-2 mt-1"><code>let orderStatus: "pending" | "done";
+
+orderStatus = "pending"; // Valid
+orderStatus = "done";    // Valid
+
+orderStatus = "cancelled"; // Error</code></pre>
+
+        <strong>Example C – Numeric literal</strong>
+        <pre class="mb-2 mt-1"><code>let selectedQuantity: 1 | 2 | 3;
+
+selectedQuantity = 1; // Valid
+selectedQuantity = 2; // Valid
+selectedQuantity = 3; // Valid
+
+selectedQuantity = 4; // Error</code></pre>
+
+        <div class="border rounded p-2">
+          <strong>Real-world application:</strong>
+          <p class="mb-0 mt-1">
+            In an application, we can use literal unions to restrict values such
+            as user roles, order statuses, payment statuses and application
+            modes. This prevents accidental assignment of unsupported values.
+          </p>
+        </div>
+      </section>
+
+      <!-- 6. Summary -->
+      <section class="border rounded p-2">
+        <h6 class="fw-bold mb-2">6. Quick Summary</h6>
+
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Concept</th>
+                <th>Key understanding</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Contextual typing</td>
+                <td>
+                  TypeScript infers types from the surrounding expected type.
+                </td>
+              </tr>
+              <tr>
+                <td>Type widening</td>
+                <td>
+                  A specific literal type is widened to a broader type when
+                  appropriate.
+                </td>
+              </tr>
+              <tr>
+                <td><code>let</code></td>
+                <td>
+                  Usually infers general types such as <code>string</code> and
+                  <code>number</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><code>const</code></td>
+                <td>Can preserve specific literal types.</td>
+              </tr>
+              <tr>
+                <td>General type</td>
+                <td>Allows a broader range of values.</td>
+              </tr>
+              <tr>
+                <td>Literal type</td>
+                <td>Allows one specific value.</td>
+              </tr>
+              <tr>
+                <td>Literal union</td>
+                <td>Allows only the explicitly specified set of values.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <hr />
+    <div class="container-fluid px-0">
+      <h5 class="mb-3">Arrays and Tuples</h5>
+
+      <!-- 1. Typed Arrays -->
+      <section class="mb-3">
+        <h6 class="fw-bold">1. Typed Arrays</h6>
+
+        <strong>In JavaScript:</strong>
+        <pre class="mb-2 mt-1"><code>let numbers = [10, 20, 30];</code></pre>
+
+        <p class="mb-2">
+          In TypeScript, we can explicitly declare the element type of an array.
+        </p>
+
+        <strong>TypeScript:</strong>
+        <pre class="mb-2 mt-1"><code>let numbers: number[] = [10, 20, 30];
+
+let names: string[] = ["John", "David"];
+
+let statuses: boolean[] = [true, false];</code></pre>
+
+        <p class="mb-2">
+          This ensures that the array contains elements of the expected type.
+        </p>
+
+        <strong>Example – Number array:</strong>
+        <pre class="mb-2 mt-1"><code>let numbers: number[] = [10, 20, 30];
+
+numbers.push(40);      // Valid
+numbers.push("Hello"); // Error</code></pre>
+
+        <div class="border rounded p-2">
+          <strong>Remember:</strong>
+          <p class="mb-0 mt-1">
+            <code>number[]</code> means an array that accepts numbers.
+            Similarly, <code>string[]</code> accepts strings and
+            <code>boolean[]</code> accepts boolean values.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Generic Array Notation -->
+      <section class="mb-3">
+        <h6 class="fw-bold">2. Generic Array Notation</h6>
+
+        <p class="mb-2">
+          There is another syntax for declaring arrays using TypeScript's
+          generic
+          <code>Array</code> type.
+        </p>
+
+        <pre class="mb-2"><code>let numbers: Array&lt;number&gt; = [10, 20, 30];
+
+let names: Array&lt;string&gt; = ["John", "David"];</code></pre>
+
+        <strong>Both declarations are equivalent:</strong>
+
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Array notation</th>
+                <th>Generic notation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>number[]</code></td>
+                <td><code>Array&lt;number&gt;</code></td>
+              </tr>
+              <tr>
+                <td><code>string[]</code></td>
+                <td><code>Array&lt;string&gt;</code></td>
+              </tr>
+              <tr>
+                <td><code>boolean[]</code></td>
+                <td><code>Array&lt;boolean&gt;</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="small text-muted mt-2 mb-0">
+          Both notations provide the same type checking. The <code>T[]</code>
+          notation is commonly used for simple arrays, while generic notation is
+          useful to recognize when working with generic types.
+        </p>
+      </section>
+
+      <!-- 3. Arrays of Objects -->
+      <section class="mb-3">
+        <h6 class="fw-bold">3. Arrays Containing Objects</h6>
+
+        <p class="mb-2">
+          TypeScript can also infer the structure of objects inside an array.
+        </p>
+
+        <strong>Example – Employee list:</strong>
+        <pre class="mb-2 mt-1"><code>const employees = [
+    &lbrace;
+        id: 101,
+        name: "John",
+        salary: 50000
+    &rbrace;,
+    &lbrace;
+        id: 102,
+        name: "David",
+        salary: 60000
+    &rbrace;
+];</code></pre>
+
+        <strong>TypeScript infers the array structure automatically:</strong>
+        <pre class="mb-2 mt-1"><code>&lbrace;
+    id: number;
+    name: string;
+    salary: number;
+&rbrace;[]</code></pre>
+
+        <p class="mb-2">
+          This means each employee object must follow the inferred property
+          structure.
+        </p>
+
+        <strong>Adding another employee:</strong>
+        <pre class="mb-2 mt-1"><code>employees.push(&lbrace;
+    id: 103,
+    name: "Peter",
+    salary: 45000
+&rbrace;);</code></pre>
+
+        <strong>An incompatible property produces a type error:</strong>
+        <pre class="mb-2 mt-1"><code>employees.push(&lbrace;
+    id: 104,
+    name: "Sam",
+    salary: "50000" // Error: string instead of number
+&rbrace;);</code></pre>
+
+        <div class="border rounded p-2">
+          <strong>Key understanding:</strong>
+          <p class="mb-0 mt-1">
+            TypeScript checks the object properties and their corresponding
+            types when we add objects to a typed array.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. Union Types with Arrays -->
+      <section class="mb-3">
+        <h6 class="fw-bold">4. Arrays with Union Types</h6>
+
+        <p class="mb-2">
+          There are two different ways to use union types with arrays. Although
+          the syntax looks similar, their meanings are different.
+        </p>
+
+        <strong>A. Union of array types</strong>
+        <pre
+          class="mb-2 mt-1"
+        ><code>let values: string[] | number[];</code></pre>
+
+        <p class="mb-2">This means the variable can refer to either:</p>
+
+        <ul class="mb-2">
+          <li>An array containing only strings.</li>
+          <li>An array containing only numbers.</li>
+        </ul>
+
+        <strong>Examples:</strong>
+        <pre class="mb-2"><code>values = ["John", "David"]; // Valid
+
+values = [100, 200, 300];   // Valid
+
+values = ["John", 100];     // Error</code></pre>
+
+        <strong>B. Array containing union types</strong>
+        <pre class="mb-2 mt-1"><code>let values: (string | number)[] = [
+    "John",
+    100,
+    "David",
+    200
+];</code></pre>
+
+        <p class="mb-2">
+          Here, individual elements can be either strings or numbers.
+        </p>
+
+        <strong>Therefore:</strong>
+        <pre class="mb-2"><code>values.push("Peter"); // Valid
+values.push(300);     // Valid
+
+values.push(true);    // Error</code></pre>
+
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm align-middle mb-2">
+            <thead class="table-light">
+              <tr>
+                <th>Syntax</th>
+                <th>Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>string[] | number[]</code></td>
+                <td>Either a string array or a number array.</td>
+              </tr>
+              <tr>
+                <td><code>(string | number)[]</code></td>
+                <td>
+                  One array that can contain strings and numbers together.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert-info py-2 px-3 mb-0">
+          <strong>Important distinction:</strong>
+          In the first case, the array itself has one of two possible element
+          types. In the second case, each individual element can have either
+          type.
+        </div>
+      </section>
+
+      <!-- 5. Readonly Arrays -->
+      <section class="mb-3">
+        <h6 class="fw-bold">5. Readonly Arrays</h6>
+
+        <p class="mb-2">
+          Sometimes we want to prevent accidental modification of an array
+          through a particular reference.
+        </p>
+
+        <strong>Example:</strong>
+        <pre
+          class="mb-2 mt-1"
+        ><code>const employeeIds: readonly number[] = [101, 102, 103];
+
+console.log(employeeIds[0]); // Valid
+
+employeeIds.push(104);       // Error
+employeeIds[0] = 200;        // Error</code></pre>
+
+        <p class="mb-2">
+          We can read the elements, but TypeScript prevents us from modifying
+          the array through this readonly reference.
+        </p>
+
+        <strong>Alternative syntax:</strong>
+        <pre
+          class="mb-2 mt-1"
+        ><code>const employeeIds: ReadonlyArray&lt;number&gt; = [101, 102, 103];</code></pre>
+
+        <p class="mb-2">
+          Both <code>readonly number[]</code> and
+          <code>ReadonlyArray&lt;number&gt;</code> provide readonly array
+          typing.
+        </p>
+
+        <div class="border rounded p-2">
+          <strong>Real-world use cases:</strong>
+          <ul class="mb-0 mt-1">
+            <li>Configuration values.</li>
+            <li>Predefined lists.</li>
+            <li>Data that a component should only read.</li>
+          </ul>
+        </div>
+      </section>
+
+      <hr class="my-3" />
+
+      <!-- 6. Tuples -->
+      <section class="mb-3">
+        <h6 class="fw-bold">6. Tuples</h6>
+
+        <p class="mb-2">
+          A tuple is an array-like structure where we specify the expected type
+          of each position.
+        </p>
+
+        <p class="mb-2">
+          Unlike a normal array, where elements generally share the same element
+          type, a tuple can have different types at different positions.
+        </p>
+
+        <strong>Example – Employee record:</strong>
+        <pre class="mb-2 mt-1"><code>let employee: [number, string, boolean] = [
+    101,
+    "John",
+    true
+];</code></pre>
+
+        <strong>Its positions have specific types:</strong>
+
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm align-middle mb-2">
+            <thead class="table-light">
+              <tr>
+                <th>Index</th>
+                <th>Value</th>
+                <th>Expected type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0</td>
+                <td><code>101</code></td>
+                <td><code>number</code></td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td><code>"John"</code></td>
+                <td><code>string</code></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><code>true</code></td>
+                <td><code>boolean</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <strong>Accessing elements:</strong>
+        <pre class="mb-2 mt-1"><code>console.log(employee[0]); // number
+console.log(employee[1]); // string
+console.log(employee[2]); // boolean</code></pre>
+
+        <strong>Incorrect ordering produces an error:</strong>
+        <pre class="mb-2 mt-1"><code>let employee: [number, string, boolean] = [
+    "John",
+    101,
+    true
+]; // Error</code></pre>
+
+        <p class="mb-0">
+          TypeScript checks the type expected at each position. The values must
+          follow the declared tuple structure.
+        </p>
+      </section>
+
+      <!-- 7. Practical Tuple Example -->
+      <section class="mb-3">
+        <h6 class="fw-bold">7. Practical example – Coordinates</h6>
+
+        <p class="mb-2">
+          A tuple is useful when we have a fixed set of values where each
+          position has a specific meaning.
+        </p>
+
+        <pre class="mb-2 mt-1"><code>const coordinates: [number, number] = [
+    13.0827,
+    80.2707
+];</code></pre>
+
+        <div class="row g-2">
+          <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+              <strong>Index 0</strong>
+              <p class="mb-1 mt-1"><code>13.0827</code></p>
+              <span class="badge bg-primary">Latitude</span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="border rounded p-2 h-100">
+              <strong>Index 1</strong>
+              <p class="mb-1 mt-1"><code>80.2707</code></p>
+              <span class="badge bg-success">Longitude</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-2 mb-0">
+          Both positions accept numbers, but their positions have different
+          meanings in the application.
+        </p>
+      </section>
+
+      <!-- 8. Readonly Tuples -->
+      <section class="mb-3">
+        <h6 class="fw-bold">8. Readonly Tuples</h6>
+
+        <p class="mb-2">
+          We can also make a tuple readonly to prevent modifications through
+          that reference.
+        </p>
+
+        <strong>Example:</strong>
+        <pre
+          class="mb-2 mt-1"
+        ><code>const coordinates: readonly [number, number] = [
+    13.0827,
+    80.2707
+];
+
+console.log(coordinates[0]); // Valid
+
+coordinates[0] = 14; // Error
+coordinates.push(15); // Error</code></pre>
+
+        <div class="border rounded p-2">
+          <strong>Remember:</strong>
+          <p class="mb-0 mt-1">
+            A readonly tuple allows us to access its values but prevents
+            changing its elements or using mutating array methods through that
+            reference.
+          </p>
+        </div>
+      </section>
+
+      <!-- 9. Array vs Tuple -->
+      <section class="mb-3">
+        <h6 class="fw-bold">9. Array vs Tuple</h6>
+
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Feature</th>
+                <th>Array</th>
+                <th>Tuple</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Element types</td>
+                <td>Generally one element type.</td>
+                <td>Can have different types at different positions.</td>
+              </tr>
+              <tr>
+                <td>Position types</td>
+                <td>Elements generally share the same type.</td>
+                <td>Each position has a declared type.</td>
+              </tr>
+              <tr>
+                <td>Accessing elements</td>
+                <td>Returns the array's element type.</td>
+                <td>Returns the type associated with that position.</td>
+              </tr>
+              <tr>
+                <td>Typical use</td>
+                <td>Lists of employees, products or IDs.</td>
+                <td>Coordinates or fixed-position records.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="small text-muted mt-2 mb-0">
+          Both arrays and tuples are JavaScript arrays at runtime. Tuples
+          provide additional compile-time type checking; they do not create a
+          separate JavaScript data structure.
+        </p>
+      </section>
+
+      <!-- 10. Quick Summary -->
+      <section class="border rounded p-2">
+        <h6 class="fw-bold mb-2">10. Quick Summary</h6>
+
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Concept</th>
+                <th>Example</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Typed array</td>
+                <td><code>number[]</code></td>
+                <td>Accepts numbers.</td>
+              </tr>
+              <tr>
+                <td>Generic array</td>
+                <td><code>Array&lt;number&gt;</code></td>
+                <td>Alternative array syntax.</td>
+              </tr>
+              <tr>
+                <td>Object array</td>
+                <td><code>Employee[]</code></td>
+                <td>Accepts employee objects.</td>
+              </tr>
+              <tr>
+                <td>Union of arrays</td>
+                <td><code>string[] | number[]</code></td>
+                <td>Either a string array or a number array.</td>
+              </tr>
+              <tr>
+                <td>Array of unions</td>
+                <td><code>(string | number)[]</code></td>
+                <td>One array accepts both types.</td>
+              </tr>
+              <tr>
+                <td>Readonly array</td>
+                <td><code>readonly number[]</code></td>
+                <td>Prevents modification through that reference.</td>
+              </tr>
+              <tr>
+                <td>Tuple</td>
+                <td><code>[number, string, boolean]</code></td>
+                <td>Defines types for individual positions.</td>
+              </tr>
+              <tr>
+                <td>Readonly tuple</td>
+                <td><code>readonly [number, number]</code></td>
+                <td>Prevents tuple modification through that reference.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <hr>
+    <div class="container-fluid px-0">
+
+  <h5 class="mb-3">Object Types</h5>
+
+  <!-- 1. Introduction -->
+  <section class="mb-3">
+    <h6 class="fw-bold">1. What are Object Types?</h6>
+
+    <p class="mb-2">
+      In TypeScript, an object type describes the expected structure of an object,
+      including its property names and the types of their values.
+    </p>
+
+    <strong>Example – Type inference:</strong>
+    <pre class="mb-2 mt-1"><code>const user = &lbrace;
+    id: 101,
+    name: "Kesava",
+    age: 30,
+    isActive: true
+&rbrace;;</code></pre>
+
+    <p class="mb-2">
+      TypeScript automatically infers the object's structure:
+    </p>
+
+    <pre class="mb-2"><code>&lbrace;
+    id: number;
+    name: string;
+    age: number;
+    isActive: boolean;
+&rbrace;</code></pre>
+
+    <p class="mb-2">
+      But we can also explicitly define the expected object structure.
+    </p>
+
+    <strong>Explicit object type:</strong>
+    <pre class="mb-2 mt-1"><code>let user: &lbrace;
+    id: number;
+    name: string;
+    age: number;
+    isActive: boolean;
+&rbrace; = &lbrace;
+    id: 101,
+    name: "Kesava",
+    age: 30,
+    isActive: true
+&rbrace;;</code></pre>
+
+    <div class="border rounded p-2">
+      <strong>Remember:</strong>
+      <p class="mb-0 mt-1">
+        This is called an <strong>object type</strong>. We explicitly describe
+        the properties and their expected types instead of relying on inference.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. Typing Object Properties -->
+  <section class="mb-3">
+    <h6 class="fw-bold">2. Typing Object Properties</h6>
+
+    <p class="mb-2">
+      Each property in an object can have its own expected type.
+    </p>
+
+    <strong>Example – Product:</strong>
+    <pre class="mb-2 mt-1"><code>let product: &lbrace;
+    id: number;
+    name: string;
+    price: number;
+    inStock: boolean;
+&rbrace; = &lbrace;
+    id: 1,
+    name: "Laptop",
+    price: 55000,
+    inStock: true
+&rbrace;;</code></pre>
+
+    <strong>Property types:</strong>
+    <div class="table-responsive">
+      <table class="table table-bordered table-sm align-middle mb-2">
+        <thead class="table-light">
+          <tr>
+            <th>Property</th>
+            <th>Expected type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>id</code></td>
+            <td><code>number</code></td>
+          </tr>
+          <tr>
+            <td><code>name</code></td>
+            <td><code>string</code></td>
+          </tr>
+          <tr>
+            <td><code>price</code></td>
+            <td><code>number</code></td>
+          </tr>
+          <tr>
+            <td><code>inStock</code></td>
+            <td><code>boolean</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <strong>TypeScript catches incorrect assignments:</strong>
+    <pre class="mb-2 mt-1"><code>product.price = "55000";
+// Error: string is not assignable to number
+
+product.name = "Dell"; // Valid</code></pre>
+
+    <strong>It also checks required properties when creating an object:</strong>
+    <pre class="mb-2 mt-1"><code>let product: &lbrace;
+    id: number;
+    name: string;
+    price: number;
+&rbrace; = &lbrace;
+    id: 1,
+    name: "Laptop"
+    // Error: price is missing
+&rbrace;;</code></pre>
+
+    <p class="mb-0">
+      Every required property must be provided when assigning an object literal
+      to this object type.
+    </p>
+  </section>
+
+  <!-- 3. Employee Example -->
+  <section class="mb-3">
+    <h6 class="fw-bold">3. Practical Example – Employee Object</h6>
+
+    <pre class="mb-2"><code>let employee: &lbrace;
+    id: number;
+    name: string;
+    department: string;
+    salary: number;
+    isActive: boolean;
+&rbrace; = &lbrace;
+    id: 100,
+    name: "Raaja",
+    salary: 5000,
+    department: "IT",
+    isActive: false
+&rbrace;;
+
+// employee.salary = "9000";
+// Error: string is not assignable to number
+
+employee.salary = 9000; // Valid
+
+console.log(employee);</code></pre>
+
+    <strong>Output:</strong>
+    <pre class="mb-0"><code>&lbrace;
+    id: 100,
+    name: 'Raaja',
+    salary: 9000,
+    department: 'IT',
+    isActive: false
+&rbrace;</code></pre>
+
+    <div class="border rounded p-2 mt-2">
+      <strong>Key understanding:</strong>
+      <p class="mb-0 mt-1">
+        TypeScript validates the object properties during development.
+        Valid assignments are allowed, while assignments with incompatible
+        types produce compile-time errors.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. Nested Objects -->
+  <section class="mb-3">
+    <h6 class="fw-bold">4. Nested Objects</h6>
+
+    <p class="mb-2">
+      An object can contain another object as one of its properties.
+      We can define the expected structure of nested objects too.
+    </p>
+
+    <strong>Example – Employee with address:</strong>
+    <pre class="mb-2 mt-1"><code>let employee: &lbrace;
+    id: number;
+    name: string;
+    department: string;
+    address: &lbrace;
+        city: string;
+        state: string;
+        pincode: number;
+    &rbrace;;
+&rbrace; = &lbrace;
+    id: 100,
+    name: "Raaja",
+    department: "IT",
+    address: &lbrace;
+        city: "Chennai",
+        state: "Tamil Nadu",
+        pincode: 600001
+    &rbrace;
+&rbrace;;</code></pre>
+
+    <strong>Accessing nested properties:</strong>
+    <pre class="mb-2 mt-1"><code>console.log(employee.address.city);
+console.log(employee.address.pincode);</code></pre>
+
+    <strong>Updating nested properties:</strong>
+    <pre class="mb-2 mt-1"><code>employee.address.city = "Trichy"; // Valid
+
+employee.address.pincode = "620001";
+// Error: string is not assignable to number</code></pre>
+
+    <div class="border rounded p-2">
+      <strong>Remember:</strong>
+      <p class="mb-0 mt-1">
+        The same type-checking rules apply to nested properties as they do
+        to normal object properties.
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. Objects Containing Arrays -->
+  <section class="mb-3">
+    <h6 class="fw-bold">5. Objects Containing Arrays</h6>
+
+    <p class="mb-2">
+      An object property can also contain an array. For example, an employee
+      can have multiple skills.
+    </p>
+
+    <strong>Example – Employee with skills:</strong>
+    <pre class="mb-2 mt-1"><code>let employee: &lbrace;
+    id: number;
+    name: string;
+    skills: string[];
+&rbrace; = &lbrace;
+    id: 100,
+    name: "Raaja",
+    skills: ["Angular", "TypeScript", "Node.js"]
+&rbrace;;</code></pre>
+
+    <strong>Here:</strong>
+    <ul class="mb-2">
+      <li><code>id</code> is a number.</li>
+      <li><code>name</code> is a string.</li>
+      <li><code>skills</code> is an array of strings.</li>
+    </ul>
+
+    <strong>Accessing and updating the array:</strong>
+    <pre class="mb-2"><code>employee.skills.push("React");
+
+console.log(employee.skills[0]);
+
+employee.skills = ["Angular", "React"];</code></pre>
+
+    <p class="mb-2">
+      We can also define an array of objects inside another object.
+    </p>
+
+    <strong>Example – Department containing employees:</strong>
+    <pre class="mb-2 mt-1"><code>let department: &lbrace;
+    name: string;
+    employees: &lbrace;
+        id: number;
+        name: string;
+    &rbrace;[];
+&rbrace; = &lbrace;
+    name: "IT",
+    employees: [
+        &lbrace; id: 1, name: "Raaja" &rbrace;,
+        &lbrace; id: 2, name: "John" &rbrace;
+    ]
+&rbrace;;</code></pre>
+
+    <strong>Adding another employee:</strong>
+    <pre class="mb-2 mt-1"><code>department.employees.push(&lbrace;
+    id: 3,
+    name: "David"
+&rbrace;);</code></pre>
+
+    <p class="mb-0">
+      The <code>employees</code> property is an array, and every element
+      must follow the declared employee object structure.
+    </p>
+  </section>
+
+  <!-- 6. Company Example -->
+  <section class="mb-3">
+    <h6 class="fw-bold">6. Practical Example – Company with Employees</h6>
+
+    <pre class="mb-2 mt-1"><code>let company: &lbrace;
+    companyName: string;
+    employees: &lbrace;
+        employeeId: number;
+        employeeName: string;
+        employeeSalary: number;
+    &rbrace;[];
+&rbrace; = &lbrace;
+    companyName: "ABC Tech",
+    employees: [
+        &lbrace;
+            employeeId: 12,
+            employeeName: "Test",
+            employeeSalary: 433
+        &rbrace;,
+        &lbrace;
+            employeeId: 56,
+            employeeName: "John",
+            employeeSalary: 4500
+        &rbrace;
+    ]
+&rbrace;;</code></pre>
+
+    <strong>Adding another employee:</strong>
+    <pre class="mb-2 mt-1"><code>company.employees.push(&lbrace;
+    employeeId: 564,
+    employeeName: "David",
+    employeeSalary: 4500
+&rbrace;);
+
+console.log(company);</code></pre>
+
+    <p class="mb-0">
+      TypeScript checks that every newly added employee contains all three
+      required properties with the correct types.
+    </p>
+  </section>
+
+  <hr class="my-3">
+
+  <!-- 7. Optional Properties -->
+  <section class="mb-3">
+    <h6 class="fw-bold">7. Optional Properties</h6>
+
+    <p class="mb-2">
+      So far, we have defined object properties that are mandatory.
+    </p>
+
+    <strong>Example:</strong>
+    <pre class="mb-2 mt-1"><code>let employee: &lbrace;
+    id: number;
+    name: string;
+    email: string;
+&rbrace; = &lbrace;
+    id: 100,
+    name: "Raaja",
+    email: "raaja@example.com"
+&rbrace;;</code></pre>
+
+    <p class="mb-2">
+      Here, all three properties are required. Removing <code>email</code>
+      causes a TypeScript error.
+    </p>
+
+    <p class="mb-2">
+      But in real applications, not every property is mandatory.
+      For example, some employees may not have an email address.
+    </p>
+
+    <strong>Solution – Use the ? modifier:</strong>
+    <pre class="mb-2 mt-1"><code>let employee: &lbrace;
+    id: number;
+    name: string;
+    email?: string;
+&rbrace; = &lbrace;
+    id: 100,
+    name: "Raaja"
+&rbrace;;</code></pre>
+
+    <p class="mb-2">
+      Notice that we haven't provided <code>email</code>. That's perfectly valid
+      because it is optional.
+    </p>
+
+    <strong>We can also provide the optional property:</strong>
+    <pre class="mb-2 mt-1"><code>employee.email = "raaja@example.com"; // Valid</code></pre>
+
+    <div class="border rounded p-2">
+      <strong>Important – Reading optional properties:</strong>
+      <p class="mb-2 mt-1">
+        When <code>strictNullChecks</code> is enabled, accessing an optional
+        property gives a type that includes <code>undefined</code>.
+      </p>
+      <pre class="mb-0"><code>console.log(employee.email);
+// Type: string | undefined</code></pre>
+    </div>
+  </section>
+
+  <!-- 8. Readonly Properties -->
+  <section class="mb-3">
+    <h6 class="fw-bold">8. Readonly Properties</h6>
+
+    <p class="mb-2">
+      The <code>readonly</code> modifier prevents a property from being
+      reassigned after the object is initialized.
+    </p>
+
+    <strong>Example – Employee object:</strong>
+    <pre class="mb-2 mt-1"><code>let employee: &lbrace;
+    readonly id: number;
+    name: string;
+    salary: number;
+&rbrace; = &lbrace;
+    id: 101,
+    name: "Raaja",
+    salary: 25000
+&rbrace;;</code></pre>
+
+    <p class="mb-2">
+      Here, <code>id</code> is readonly, but <code>name</code> and
+      <code>salary</code> are normal properties.
+    </p>
+
+    <strong>8.1 Updating normal properties</strong>
+    <pre class="mb-2 mt-1"><code>employee.name = "John";
+employee.salary = 30000;
+
+console.log(employee);</code></pre>
+
+    <span class="badge bg-success mb-2">Valid</span>
+    <p class="mb-2">Both assignments are allowed.</p>
+
+    <strong>8.2 Updating a readonly property</strong>
+    <pre class="mb-2 mt-1"><code>employee.id = 102;</code></pre>
+
+    <span class="badge bg-danger mb-2">TypeScript error</span>
+    <p class="mb-2">
+      You cannot reassign a readonly property after initialization.
+    </p>
+
+    <div class="alert alert-info py-2 px-3 mb-0">
+      <strong>Important:</strong>
+      <code>readonly</code> is a TypeScript compile-time restriction.
+      It does not automatically freeze the object at runtime.
+      Also, readonly is not deep by default: nested objects can still be modified
+      unless their properties are also readonly.
+    </div>
+  </section>
+
+  <hr class="my-3">
+
+  <!-- 9. Index Signatures -->
+  <section class="mb-3">
+    <h6 class="fw-bold">9. Basic Index Signatures</h6>
+
+    <p class="mb-2">
+      So far, we have defined objects with predefined property names.
+      But what happens when we don't know the property names in advance?
+    </p>
+
+    <p class="mb-2">
+      For example, imagine an object that stores employee names and their
+      performance scores. New employees can be added dynamically.
+    </p>
+
+    <p class="mb-2">
+      This is where <strong>Index Signatures</strong> are useful.
+    </p>
+
+    <strong>9.1 Basic syntax</strong>
+    <pre class="mb-2 mt-1"><code>let employeeScores: &lbrace;
+    [employeeName: string]: number;
+&rbrace; = &lbrace;
+    Raaja: 85,
+    John: 90,
+    David: 78
+&rbrace;;</code></pre>
+
+    <strong>Understand the syntax:</strong>
+    <pre class="mb-2 mt-1"><code>[employeeName: string]: number;</code></pre>
+
+    <ul class="mb-2">
+      <li><code>employeeName</code> – Descriptive name for the property key.</li>
+      <li><code>string</code> – Property keys must be strings.</li>
+      <li><code>number</code> – Property values must be numbers.</li>
+    </ul>
+
+    <p class="mb-2">
+      The property names are not fixed. We can add new properties as needed.
+    </p>
+
+    <strong>9.2 Adding and accessing properties</strong>
+    <pre class="mb-2 mt-1"><code>employeeScores["Kumar"] = 95;
+employeeScores["Priya"] = 88;
+
+console.log(employeeScores["Raaja"]);
+console.log(employeeScores);</code></pre>
+
+    <strong>Another example – Product prices:</strong>
+    <pre class="mb-2 mt-1"><code>let productPrices: &lbrace;
+    [productName: string]: number;
+&rbrace; = &lbrace;
+    Laptop: 55000,
+    Mobile: 25000,
+    Keyboard: 1500
+&rbrace;;
+
+productPrices["Mouse"] = 800;</code></pre>
+
+    <p class="mb-2">
+      We don't have to define every product property individually.
+    </p>
+
+    <strong>Another example – Student marks:</strong>
+    <pre class="mb-2 mt-1"><code>let studentMarks: &lbrace;
+    [studentName: string]: number;
+&rbrace; = &lbrace;
+    kesav: 67,
+    raja: 67,
+    rajaa: 67
+&rbrace;;
+
+studentMarks["jk"] = 80;
+
+// studentMarks["jk"] = "80";
+// Error: string is not assignable to number
+
+console.log(studentMarks);
+console.log(studentMarks["raja"]);</code></pre>
+
+    <div class="border rounded p-2">
+      <strong>Key understanding:</strong>
+      <p class="mb-0 mt-1">
+        An index signature allows dynamic property names while enforcing
+        a consistent value type for those properties.
+      </p>
+    </div>
+  </section>
+
+  <hr class="my-3">
+
+  <!-- 10. Structural Typing -->
+  <section class="mb-3">
+    <h6 class="fw-bold">10. Structural Typing</h6>
+
+    <p class="mb-2">
+      Structural typing means TypeScript checks an object's structure rather
+      than relying only on its declared type name.
+    </p>
+
+    <strong>10.1 Two different types with the same structure</strong>
+    <pre class="mb-2 mt-1"><code>type Employee = &lbrace;
+    id: number;
+    name: string;
+&rbrace;;
+
+type Person = &lbrace;
+    id: number;
+    name: string;
+&rbrace;;
+
+let employee: Employee = &lbrace;
+    id: 101,
+    name: "Raaja"
+&rbrace;;
+
+let person: Person = employee; // Valid</code></pre>
+
+    <strong>Why is this valid?</strong>
+    <p class="mb-2">
+      Although <code>Employee</code> and <code>Person</code> are two different
+      type names, both have the same required properties and property types.
+    </p>
+
+    <p class="mb-2">
+      TypeScript checks their structure and allows the assignment.
+    </p>
+
+    <div class="border rounded p-2 mb-3">
+      <strong>Important concept:</strong>
+      <p class="mb-0 mt-1">
+        TypeScript uses structural compatibility. Two types can be compatible
+        even when they have different names, as long as the source object
+        provides the properties and types required by the target type.
+      </p>
+    </div>
+
+    <strong>10.2 What happens when the required structure is different?</strong>
+    <pre class="mb-2 mt-1"><code>type Employee = &lbrace;
+    id: number;
+    name: string;
+    salary: number;
+&rbrace;;
+
+type Person = &lbrace;
+    id: number;
+    name: string;
+&rbrace;;
+
+let person: Person = &lbrace;
+    id: 101,
+    name: "Raaja"
+&rbrace;;
+
+let employee: Employee = person; // Error</code></pre>
+
+    <strong>Why?</strong>
+    <p class="mb-2">
+      The <code>Employee</code> type requires three properties:
+    </p>
+
+    <ul class="mb-2">
+      <li><code>id</code></li>
+      <li><code>name</code></li>
+      <li><code>salary</code></li>
+    </ul>
+
+    <p class="mb-2">
+      But <code>person</code> doesn't contain the required
+      <code>salary</code> property.
+    </p>
+
+    <p class="mb-0">
+      Therefore, TypeScript rejects the assignment.
+    </p>
+  </section>
+
+  <!-- 11. Extra Properties -->
+  <section class="mb-3">
+    <h6 class="fw-bold">11. Important – Extra Properties in Structural Typing</h6>
+
+    <p class="mb-2">
+      A useful detail: the source object can contain additional properties
+      that are not required by the target type.
+    </p>
+
+    <strong>Example:</strong>
+    <pre class="mb-2 mt-1"><code>type Person = &lbrace;
+    id: number;
+    name: string;
+&rbrace;;
+
+type Employee = &lbrace;
+    id: number;
+    name: string;
+    salary: number;
+&rbrace;;
+
+let employee: Employee = &lbrace;
+    id: 101,
+    name: "Raaja",
+    salary: 30000
+&rbrace;;
+
+let person: Person = employee; // Valid</code></pre>
+
+    <p class="mb-2">
+      This assignment is valid because the employee object contains all the
+      properties required by <code>Person</code>. The additional
+      <code>salary</code> property does not prevent compatibility.
+    </p>
+
+    <div class="alert alert-warning py-2 px-3 mb-0">
+      <strong>Important distinction – Excess property checks:</strong>
+      <p class="mb-2 mt-1">
+        TypeScript also performs an additional check when assigning a fresh
+        object literal directly to a type.
+      </p>
+      <pre class="mb-2"><code>let person: Person = &lbrace;
+    id: 101,
+    name: "Raaja",
+    salary: 30000 // Error: excess property
+&rbrace;;</code></pre>
+      <p class="mb-0">
+        This direct object-literal assignment can produce an error because
+        <code>salary</code> is not declared in <code>Person</code>.
+        Assigning through an existing compatible variable, as in the
+        previous example, is allowed.
+      </p>
+    </div>
+  </section>
+
+  <!-- 12. Quick Summary -->
+  <section class="border rounded p-2">
+    <h6 class="fw-bold mb-2">12. Quick Summary</h6>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-sm align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Concept</th>
+            <th>Key understanding</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Object types</td>
+            <td>Define expected object properties and their types.</td>
+          </tr>
+          <tr>
+            <td>Nested objects</td>
+            <td>Objects can contain other typed objects.</td>
+          </tr>
+          <tr>
+            <td>Objects with arrays</td>
+            <td>Object properties can contain typed arrays or arrays of objects.</td>
+          </tr>
+          <tr>
+            <td>Optional properties</td>
+            <td><code>?</code> makes a property optional.</td>
+          </tr>
+          <tr>
+            <td>Readonly properties</td>
+            <td>Prevents reassignment through that typed reference.</td>
+          </tr>
+          <tr>
+            <td>Index signatures</td>
+            <td>Allow dynamic property names with a consistent value type.</td>
+          </tr>
+          <tr>
+            <td>Structural typing</td>
+            <td>Compatibility is determined by object structure.</td>
+          </tr>
+          <tr>
+            <td>Excess property checks</td>
+            <td>Fresh object literals receive additional checks for unexpected properties.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+  </div>
+</div>

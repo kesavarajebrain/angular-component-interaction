@@ -208,4 +208,25 @@ export const routes: Routes = [
       import('./typescript/typescript.component')
         .then(c => c.TypescriptComponent)
   },
+   {
+    path: 'typescript/content-one',
+    title: title,
+    loadComponent: () =>
+      import('./typescript/content-one/content-one.component')
+        .then(c => c.ContentOneComponent)
+  },
+   {
+    path: 'typescript/content-two',
+    title: title,
+    loadComponent: () =>
+      import('./typescript/content-two/content-two.component')
+        .then(c => c.ContentTwoComponent)
+  },
+   {
+    path: 'typescript/content-three',
+    title: title,
+    loadComponent: () =>
+      import('./typescript/content-three/content-three.component')
+        .then(c => c.ContentThreeComponent)
+  },
 ];
